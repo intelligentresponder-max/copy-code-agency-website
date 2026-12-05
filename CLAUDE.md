@@ -1,0 +1,30 @@
+# 🧭 CLAUDE.md – Copy & Code Agency Website
+
+## 🎯 Ziel
+Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- und Code-Bausteinen, Rechner mit Aufwandsschätzung, Pre-Flight-Terminal, Briefing-Formular. Auftritt in der „Wir“-Form als Kollektiv; keine Lebensläufe auf der Startseite.
+
+## 🧱 Aufbau
+| Datei | Inhalt |
+| --- | --- |
+| `index.html` | Startseite; jeder sichtbare Text hat `data-de` und `data-en` |
+| `css/style.css` | Gestaltung, lokale Schriften über `@font-face` |
+| `js/main.js` | Sprache, Bausteine (`MODULES`), Stack (`TECH`), Rechner, Terminal, Formular (`FORM_ENDPOINT`) |
+| `fonts/` | Inter und JetBrains Mono (SIL OFL, Lizenzen liegen dabei) |
+| `impressum.html`, `datenschutz.html` | Entwürfe mit markierten Platzhaltern |
+| `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C5, D1–D7 wie in `MODULES` |
+| `docs/BILD_PROMPTS.md` | Bild-Prompts mit Alt-Texten für spätere Grafiken |
+
+## 📏 Regeln
+- Nur Vanilla HTML/CSS/JS, keine Bibliotheken, kein Build-Schritt, keine Fremdaufrufe (Schriften, Skripte, Tracker).
+- Neuer Text immer mit `data-de` und `data-en`; Text nur per `textContent` setzen, nie `innerHTML`.
+- Bedienelemente mindestens 44 px hoch, sichtbarer Fokus, WCAG 2.1 AA.
+- localStorage nur für Sprache und Auswahl, immer in `try/catch`.
+- Bausteine ändern: `MODULES` in `js/main.js` und `vorlagen/angebot-baukasten.md` gemeinsam anpassen.
+- Keine Preise auf der Website; Aufwand nur als „Schätzung, kein Angebot“.
+- Arbeitsweise: eigener Zweig, Entwurf-PR, keine Schlüssel oder Personendaten im Repo.
+
+## ⏳ Offen
+- `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen; bis dahin öffnet das Formular das E-Mail-Programm.
+- Impressum und Datenschutz: Platzhalter füllen, rechtlich prüfen lassen.
+- Hinweisband „Im Aufbau“ entfernen, sobald die Agentur aktiv anbietet.
+- Grafiken aus `docs/BILD_PROMPTS.md` erzeugen (WebP, unter `assets/`), die Hero-SVG kann bleiben.

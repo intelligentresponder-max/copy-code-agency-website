@@ -3,464 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Copy Code Agency — KI · Web · SaaS aus Frankfurt</title>
+<title>Copy &amp; Code Agency – Conversion Copy und Software nach Maß aus Frankfurt</title>
+<meta name="description" content="Copy &amp; Code Agency aus Frankfurt: Conversion-Texte und Software-Entwicklung aus einer Hand. Projekt im Baukasten zusammenstellen, Aufwand sofort schätzen, Briefing senden.">
+<link rel="canonical" href="https://intelligentresponder-max.github.io/copy-code-agency-website/">
+<link rel="alternate" hreflang="de" href="https://intelligentresponder-max.github.io/copy-code-agency-website/">
+<link rel="alternate" hreflang="en" href="https://intelligentresponder-max.github.io/copy-code-agency-website/?lang=en">
+<meta property="og:title" content="Copy &amp; Code Agency – Code. Copy. Conversion.">
+<meta property="og:description" content="Conversion Copy und Software-Entwicklung aus einer Hand. Projekt im Baukasten zusammenstellen.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0c0c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='4' y='23' font-family='monospace' font-weight='900' font-size='20' fill='%23a8d080'%3E%7B/%7D%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;700&family=Fraunces:ital,wght@1,300;1,700&display=swap" rel="stylesheet">
-<style>
-:root{--black:#0c0c0c;--white:#e8e4de;--sage:#a8d080;--ember:#c94f2a;--steel:#181818;--mid:#252525;--muted:#7a7a7a;--border:#222;--amber:#d4963a;--text:#ccc8c0;}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--black);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden;line-height:1.6;}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4;}
-
-/* DEMO-HINWEIS */
-.demo-banner{position:fixed;top:0;left:0;right:0;z-index:950;background:var(--ember);color:#fff;text-align:center;padding:.5rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.03em;line-height:1.5;}
-.demo-banner strong{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;}
-
-/* NAV */
-nav{position:fixed;top:2.3rem;left:0;right:0;z-index:900;display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;background:rgba(12,12,12,0.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
-.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;}
-.logo-mark{width:34px;height:34px;}
-.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:-.02em;color:var(--white);line-height:1;}
-.logo-text span{color:var(--sage);}
-.logo-sub{font-size:.5rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:.15rem;}
-.nav-links{display:flex;gap:2rem;list-style:none;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;}
-.nav-links a{color:var(--muted);text-decoration:none;transition:color .2s;}
-.nav-links a:hover{color:var(--sage);}
-.nav-cta{background:var(--sage);color:#0c0c0c;padding:.45rem 1.1rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.68rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;}
-.nav-cta:hover{background:var(--ember);color:var(--white);}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2rem 5rem;position:relative;max-width:1100px;margin:0 auto;}
-.hero-glow{position:absolute;top:-20%;right:-15%;width:70vw;height:70vw;background:radial-gradient(circle,rgba(168,208,128,0.04) 0%,transparent 65%);pointer-events:none;}
-.hero-tag{display:inline-block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);border:1px solid rgba(168,208,128,.25);padding:.3rem .8rem;margin-bottom:2rem;}
-.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-bottom:2rem;color:var(--white);}
-.hero-title .a{color:var(--sage);}
-.hero-title .r{color:var(--ember);}
-.hero-sub{font-size:.82rem;color:var(--muted);line-height:1.95;max-width:520px;margin-bottom:2.5rem;}
-.hero-chips{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:3rem;}
-.chip{border:1px solid var(--border);padding:.35rem .85rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-.chip.active{border-color:rgba(168,208,128,.4);color:var(--sage);}
-.hero-cta-row{display:flex;gap:1rem;flex-wrap:wrap;}
-.btn-primary{background:var(--sage);color:#0c0c0c;padding:.85rem 1.8rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;display:inline-block;}
-.btn-primary:hover{background:var(--ember);color:var(--white);}
-.btn-ghost{border:1px solid var(--border);color:var(--muted);padding:.85rem 1.8rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;display:inline-block;}
-.btn-ghost:hover{border-color:var(--sage);color:var(--sage);}
-
-/* TICKER */
-.ticker-wrap{overflow:hidden;background:var(--sage);padding:.5rem 0;white-space:nowrap;}
-.ticker{display:inline-flex;animation:ticker 38s linear infinite;}
-.ticker-item{font-family:'Syne',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#0c0c0c;padding:0 2.5rem;}
-.ticker-dot{color:var(--ember);}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* SECTION */
-.section{padding:6rem 2rem;max-width:1100px;margin:0 auto;}
-.section-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;}
-.section-tag::before{content:'';width:1.8rem;height:1px;background:var(--sage);}
-.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:.8rem;color:var(--white);}
-.section-sub{font-size:.73rem;color:var(--muted);line-height:1.85;margin-bottom:3.5rem;max-width:500px;}
-
-/* PRODUKTE */
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border);}
-.product{background:var(--black);padding:2.2rem;display:flex;flex-direction:column;transition:background .25s;position:relative;overflow:hidden;}
-.product:hover{background:var(--steel);}
-.product::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:.3s;}
-.product:hover::before{transform:scaleX(1);}
-.product-num{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
-.product-icon{font-size:1.6rem;margin-bottom:1rem;}
-.product-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:.8rem;line-height:1.2;}
-.product-desc{font-size:.72rem;color:var(--muted);line-height:1.9;margin-bottom:1.4rem;flex:1;}
-.product-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.4rem;}
-.stack-tag{background:var(--mid);font-size:.54rem;padding:.2rem .55rem;letter-spacing:.06em;color:var(--muted);}
-.product-status{display:inline-flex;align-items:center;gap:.4rem;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;}
-.status-live{color:#4aaa5a;}
-.status-live::before{content:'';width:5px;height:5px;border-radius:50%;background:#4aaa5a;display:inline-block;animation:pulse 1.5s infinite;}
-.status-dev{color:var(--amber);}
-.status-dev::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--amber);display:inline-block;}
-
-/* WIE WIR ARBEITEN */
-.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--border);margin-top:3rem;}
-.process-step{background:var(--black);padding:2rem;transition:background .2s;}
-.process-step:hover{background:var(--steel);}
-.step-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--sage);opacity:.3;margin-bottom:.8rem;}
-.step-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
-.step-desc{font-size:.68rem;color:var(--muted);line-height:1.85;}
-
-/* TEAM */
-.team-wrap{background:var(--steel);padding:6rem 0;border-top:1px solid var(--border);}
-.team-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
-.team-card{border:1px solid var(--border);padding:2rem;background:var(--black);}
-.team-role{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:.7rem;}
-.team-name{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--white);margin-bottom:.3rem;}
-.team-title{font-size:.7rem;color:var(--muted);margin-bottom:1.2rem;}
-.team-skills{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem;}
-.skill-tag{background:var(--mid);font-size:.56rem;padding:.22rem .55rem;letter-spacing:.06em;color:var(--muted);}
-.skill-tag.hot{background:#0e1a04;color:#8ab060;border:1px solid rgba(138,176,96,.2);}
-.team-bio{font-size:.68rem;color:var(--muted);line-height:1.85;}
-
-/* KONTAKT */
-.contact-wrap{padding:6rem 0;border-top:1px solid var(--border);}
-.contact-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;}
-.contact-form{}
-.form-field{margin-bottom:.9rem;}
-.form-label{display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.38rem;}
-.form-input,.form-select,.form-textarea{width:100%;background:var(--steel);border:1px solid var(--border);color:var(--white);padding:.75rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.73rem;outline:none;transition:border-color .2s;}
-.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(168,208,128,.5);}
-.form-select{appearance:none;cursor:pointer;}
-.form-textarea{min-height:110px;resize:vertical;}
-.form-submit{width:100%;background:var(--sage);color:#0c0c0c;border:none;padding:.95rem;font-family:'Syne',sans-serif;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:.4rem;}
-.form-submit:hover{background:var(--ember);color:var(--white);}
-.contact-info-block{}
-.contact-info-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:1rem;}
-.contact-info-sub{font-size:.72rem;color:var(--muted);line-height:1.85;margin-bottom:2rem;}
-.contact-list{list-style:none;}
-.contact-list li{display:flex;align-items:center;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.7rem;color:var(--muted);}
-.contact-list li:last-child{border:none;}
-.ci-icon{font-size:.95rem;width:1.4rem;text-align:center;}
-.contact-list a{color:var(--sage);text-decoration:none;}
-
-/* FOOTER */
-footer{background:var(--steel);border-top:1px solid var(--border);padding:2.5rem 2rem;}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-.footer-copy{font-size:.6rem;color:var(--muted);}
-.footer-links{display:flex;gap:1.5rem;list-style:none;}
-.footer-links a{font-size:.62rem;color:var(--muted);text-decoration:none;transition:color .2s;}
-.footer-links a:hover{color:var(--sage);}
-
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-@media(max-width:768px){.nav-links{display:none;}.contact-grid,.team-grid{grid-template-columns:1fr;}.hero{padding:8rem 1.2rem 3rem;}.section{padding:4rem 1.2rem;}.demo-banner{font-size:.58rem;padding:.4rem .6rem;}nav{top:3.4rem;}}
-</style>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#inhalt" data-de="Zum Inhalt springen" data-en="Skip to content">Zum Inhalt springen</a>
 
-<div class="demo-banner"><strong>Konzept-/Demo-Projekt</strong> — keine aktive Agentur mit Geschäftsbetrieb. Zeigt eine unbeauftragte Idee, kein laufendes Unternehmen.</div>
+<div class="notice" role="note" data-de="Im Aufbau: Die Agentur startet gerade. Anfragen sind willkommen, Leistungen und Preise werden je Projekt schriftlich angeboten." data-en="Launching: the agency is just getting started. Enquiries are welcome; services and prices are quoted in writing per project.">Im Aufbau: Die Agentur startet gerade. Anfragen sind willkommen, Leistungen und Preise werden je Projekt schriftlich angeboten.</div>
 
-<nav>
-  <a href="#" class="logo">
-    <svg class="logo-mark" viewBox="0 0 34 34" fill="none">
-      <rect width="34" height="34" rx="5" fill="#141414"/>
-      <text x="3" y="25" font-family="monospace" font-weight="900" font-size="19" fill="#a8d080">{</text>
-      <text x="12" y="25" font-family="monospace" font-weight="900" font-size="13" fill="#c94f2a">/</text>
-      <text x="19" y="25" font-family="monospace" font-weight="900" font-size="19" fill="#a8d080">}</text>
-    </svg>
-    <div>
-      <div class="logo-text">copy<span>.</span>code<span>.</span>agency</div>
-      <div class="logo-sub">Frankfurt · ASGlobal · 2025</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Copy &amp; Code Agency, Startseite">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#161616"/><text x="3" y="24" font-family="monospace" font-weight="900" font-size="18" fill="#a8d080">{</text><text x="13" y="24" font-family="monospace" font-weight="900" font-size="13" fill="#e0673f">/</text><text x="20" y="24" font-family="monospace" font-weight="900" font-size="18" fill="#a8d080">}</text></svg>
+      copy<span>.</span>code<span>.</span>agency
+    </a>
+    <nav aria-label="Hauptmenü" data-de-aria="Hauptmenü" data-en-aria="Main menu">
+      <ul class="nav">
+        <li><a href="#leistungen" data-de="Leistungen" data-en="Services">Leistungen</a></li>
+        <li><a href="#baukasten" data-de="Baukasten" data-en="Configurator">Baukasten</a></li>
+        <li><a href="#ablauf" data-de="Ablauf" data-en="Process">Ablauf</a></li>
+        <li><a href="#briefing" data-de="Briefing" data-en="Brief">Briefing</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn lang" id="lang-toggle" aria-label="Switch to English" lang="en">EN</button>
+      <a class="btn btn-primary" href="#baukasten" data-de="Projekt planen" data-en="Plan a project">Projekt planen</a>
     </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#produkte">Produkte</a></li>
-    <li><a href="#prozess">Prozess</a></li>
-    <li><a href="#team">Team</a></li>
-    <li><a href="#kontakt">Kontakt</a></li>
-  </ul>
-  <a href="#kontakt" class="nav-cta">Projekt anfragen →</a>
-</nav>
-
-<!-- HERO -->
-<div style="max-width:1100px;margin:0 auto;">
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-tag">✦ Frankfurt · Fullstack Dev + Conversion Copy · 2025</div>
-  <h1 class="hero-title">
-    Code.<br>
-    <span class="a">Copy.</span><br>
-    <span class="r">Conversion.</span>
-  </h1>
-  <p class="hero-sub">Fullstack-Entwicklung trifft Conversion-Copywriting. Wir bauen digitale Produkte, die wirklich verkaufen — vom ersten Konzept bis zur fertigen Plattform.</p>
-  <div class="hero-chips">
-    <span class="chip active">⚡ Tomasz — Fullstack Dev</span>
-    <span class="chip active">✍️ André — Copy & KI</span>
-    <span class="chip">🇩🇪 Frankfurt → Remote</span>
-    <span class="chip">React · .NET · Python · Claude AI</span>
   </div>
-  <div class="hero-cta-row">
-    <a href="#kontakt" class="btn-primary">Projekt anfragen →</a>
-    <a href="#produkte" class="btn-ghost">Produkte ansehen</a>
+</header>
+
+<main id="inhalt">
+<!-- 🚀 Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-de="Frankfurt · Copy + Code · DE / EN" data-en="Frankfurt · Copy + Code · DE / EN">Frankfurt · Copy + Code · DE / EN</p>
+      <h1><span data-de="Code. Copy." data-en="Code. Copy.">Code. Copy.</span> <span class="accent" data-de="Conversion." data-en="Conversion.">Conversion.</span></h1>
+      <p class="lead" data-de="Wir verbinden Conversion Copywriting mit Software-Entwicklung nach Maß. Texte und Code entstehen parallel, im selben Team, mit einem gemeinsamen Ziel: Ihr Produkt soll verkaufen." data-en="We combine conversion copywriting with custom software development. Copy and code are built in parallel, by one team, with one goal: your product should sell.">Wir verbinden Conversion Copywriting mit Software-Entwicklung nach Maß. Texte und Code entstehen parallel, im selben Team, mit einem gemeinsamen Ziel: Ihr Produkt soll verkaufen.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#baukasten" data-de="Baukasten öffnen →" data-en="Open configurator →">Baukasten öffnen →</a>
+        <a class="btn" href="#leistungen" data-de="Leistungen ansehen" data-en="See services">Leistungen ansehen</a>
+      </div>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="hero-title hero-desc">
+        <title id="hero-title" data-de="Baukasten aus Text- und Code-Bausteinen" data-en="Building blocks of copy and code">Baukasten aus Text- und Code-Bausteinen</title>
+        <desc id="hero-desc" data-de="Goldene Bausteine für Texte und blaue Bausteine für Code greifen ineinander und bilden ein gemeinsames Produkt." data-en="Golden copy blocks and blue code blocks interlock to form one product.">Goldene Bausteine für Texte und blaue Bausteine für Code greifen ineinander und bilden ein gemeinsames Produkt.</desc>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d4963a"/><stop offset="1" stop-color="#f0c069"/></linearGradient><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#2a6fd6"/><stop offset="1" stop-color="#6fb3ff"/></linearGradient></defs>
+        <rect width="400" height="300" rx="12" fill="#0f0f0f"/>
+        <g font-family="monospace" font-size="11" fill="#5f6b55"><text x="22" y="34">&lt;h1&gt;Conversion&lt;/h1&gt;</text><text x="250" y="270">fetch('/api/brief')</text><text x="260" y="40">const ok = true;</text></g>
+        <g><rect x="60" y="180" width="120" height="44" rx="6" fill="url(#g)"/><rect x="180" y="180" width="120" height="44" rx="6" fill="url(#b)"/><rect x="120" y="136" width="120" height="44" rx="6" fill="url(#b)"/><rect x="240" y="136" width="90" height="44" rx="6" fill="url(#g)"/><rect x="90" y="92" width="110" height="44" rx="6" fill="url(#g)"/><rect x="200" y="92" width="80" height="44" rx="6" fill="url(#b)"/><rect x="140" y="48" width="100" height="44" rx="6" fill="url(#g)" opacity=".9"/></g>
+        <g font-family="monospace" font-size="12" font-weight="700" fill="#0c0c0c"><text x="88" y="207">COPY</text><text x="213" y="207" fill="#fff">CODE</text><text x="155" y="163" fill="#fff">API</text><text x="262" y="163">CTA</text><text x="115" y="119">HERO</text><text x="222" y="119" fill="#fff">UI</text><text x="160" y="75">LAUNCH</text></g>
+      </svg>
+      <figcaption data-de="Jeder Baustein ist einzeln buchbar. Zusammen ergeben sie Ihr Produkt." data-en="Every block can be booked on its own. Together they form your product.">Jeder Baustein ist einzeln buchbar. Zusammen ergeben sie Ihr Produkt.</figcaption>
+    </figure>
   </div>
 </section>
-</div>
 
-<!-- TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker">
-    <span class="ticker-item">KI-Produkte <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Conversion Copy <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Fullstack Dev <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">SaaS aus Frankfurt <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">React · .NET · Claude AI <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Texte die verkaufen <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">KI-Produkte <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Conversion Copy <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Fullstack Dev <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">SaaS aus Frankfurt <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">React · .NET · Claude AI <span class="ticker-dot">✦</span></span>
-    <span class="ticker-item">Texte die verkaufen <span class="ticker-dot">✦</span></span>
-  </div>
-</div>
-
-<!-- PRODUKTE -->
-<div id="produkte" style="border-top:1px solid var(--border)">
-<div class="section">
-  <div class="section-tag">Was wir bauen</div>
-  <div class="section-title">Digitale Produkte.<br>Fertig zum Einsatz.</div>
-  <div class="section-sub">Drei Kernprodukte — entwickelt, getextet und live. Jedes mit klarem Nutzen, klarer Zielgruppe, klarem Ergebnis.</div>
-
-  <div class="products">
-
-    <div class="product">
-      <div class="product-num">01 / Produkt</div>
-      <div class="product-icon">🤖</div>
-      <div class="product-title">KI-Lebenslauf Optimizer</div>
-      <div class="product-desc">CV hochladen → Claude AI optimiert ihn vollautomatisch für ATS-Systeme und Recruiting-Algorithmen → perfekt formatiertes PDF zum Download. Kein Abo, keine Anmeldung — sofortiger Mehrwert für Jobsuchende.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Claude AI</span>
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">PDF-Export</span>
-        <span class="stack-tag">ATS-Optimierung</span>
-      </div>
-      <div class="product-status status-dev">In Entwicklung</div>
-    </div>
-
-    <div class="product">
-      <div class="product-num">02 / Produkt</div>
-      <div class="product-icon">📊</div>
-      <div class="product-title">Value Bet Dashboard</div>
-      <div class="product-desc">Datengetriebenes Analyse-Dashboard für Sports Analytics: Live-Quoten, Kelly-Calculator, xG-Monitor, Telegram-Alerts in Echtzeit. Basiert auf dem bewährten CROWN v10 System — jetzt als SaaS-Plattform mit Abo-Modell für ernsthafte Analysten.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Python</span>
-        <span class="stack-tag">SQLite</span>
-        <span class="stack-tag">Telegram API</span>
-        <span class="stack-tag">Claude Vision</span>
-        <span class="stack-tag">Kelly Criterion</span>
-      </div>
-      <div class="product-status status-live">Live · Beta</div>
-    </div>
-
-    <div class="product">
-      <div class="product-num">03 / Produkt</div>
-      <div class="product-icon">🌍</div>
-      <div class="product-title">IT Recruiting Platform DE/PL</div>
-      <div class="product-desc">Jobportal mit KI-gestütztem Matching für IT-Fachkräfte auf dem Weg von Polen nach Deutschland. Angular-Frontend, React Native App, KI-Profilabgleich. B2B-Modell für Firmen, B2C für Kandidaten — bilingual DE/PL.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Angular</span>
-        <span class="stack-tag">React Native</span>
-        <span class="stack-tag">.NET Backend</span>
-        <span class="stack-tag">KI-Matching</span>
-        <span class="stack-tag">DE / PL</span>
-      </div>
-      <div class="product-status status-dev">In Entwicklung</div>
-    </div>
-
-    <div class="product">
-      <div class="product-num">04 / Service</div>
-      <div class="product-icon">✍️</div>
-      <div class="product-title">Conversion Copy & Brand</div>
-      <div class="product-desc">Landingpages, Produkttexte, E-Mail-Strecken — geschrieben von einem Texter mit Direktvertriebshintergrund. Kein akademisches Schreiben: Texte die verkaufen, weil ich selbst jahrelang verkauft habe.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Landingpages</span>
-        <span class="stack-tag">SEO-Copy</span>
-        <span class="stack-tag">E-Mail-Sequenzen</span>
-        <span class="stack-tag">DE / EN</span>
-      </div>
-      <div class="product-status status-live">Verfügbar</div>
-    </div>
-
-    <div class="product">
-      <div class="product-num">05 / Service</div>
-      <div class="product-icon">🏨</div>
-      <div class="product-title">Digitalisierung Hospitality</div>
-      <div class="product-desc">Vom Willkommensbuch in 30 Sprachen bis zur Housekeeping-Management-App mit Echtzeit-Zimmerstatus, Facility-Ticket-System und Gästelisten-Import via Foto + KI. Wir bauen das digitale Rückgrat für Ihr Hotel.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Browser-App</span>
-        <span class="stack-tag">Mehrsprachig</span>
-        <span class="stack-tag">Claude Vision</span>
-        <span class="stack-tag">localStorage</span>
-      </div>
-      <div class="product-status status-live">Live · Turmhotel FFM</div>
-    </div>
-
-    <div class="product">
-      <div class="product-num">06 / Service</div>
-      <div class="product-icon">⚡</div>
-      <div class="product-title">MVP in 4 Wochen</div>
-      <div class="product-desc">Idee → funktionsfähiges Produkt in vier Wochen. Kein Overhead, keine langen Planungsphasen. Wir entwickeln und texten parallel — so geht's schneller als mit getrennten Teams. Für Startups und Einzelunternehmer.</div>
-      <div class="product-stack">
-        <span class="stack-tag">Rapid Prototyping</span>
-        <span class="stack-tag">GitHub Pages</span>
-        <span class="stack-tag">React / HTML</span>
-        <span class="stack-tag">Copy-First</span>
-      </div>
-      <div class="product-status status-live">Verfügbar</div>
-    </div>
-
-  </div>
-</div>
-</div>
-
-<!-- PROZESS -->
-<div id="prozess" style="border-top:1px solid var(--border)">
-<div class="section">
-  <div class="section-tag">Wie wir arbeiten</div>
-  <div class="section-title">Kein Overhead.<br>Direkt zum Ergebnis.</div>
-  <div class="section-sub">Zwei Spezialisten, ein Prozess. Entwicklung und Copy laufen parallel — das spart Zeit und produziert bessere Ergebnisse.</div>
-
-  <div class="process">
-    <div class="process-step">
-      <div class="step-num">01</div>
-      <div class="step-title">Briefing</div>
-      <div class="step-desc">30-Minuten-Call. Wir hören zu, stellen die richtigen Fragen und schätzen ehrlich ein, was machbar ist — und was nicht.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">02</div>
-      <div class="step-title">Konzept</div>
-      <div class="step-desc">Klare Architektur: Was wird gebaut, wer liest/nutzt es, was soll es auslösen. Copy und Tech denken hier zusammen.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">03</div>
-      <div class="step-title">Produktion</div>
-      <div class="step-desc">André schreibt, Tomasz baut — parallel. Kein Warten aufeinander. Wöchentliche Updates, keine Überraschungen.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-num">04</div>
-      <div class="step-title">Launch</div>
-      <div class="step-desc">Live schalten, testen, iterieren. Wir bleiben dabei bis es wirklich funktioniert — nicht nur technisch, sondern auch im Markt.</div>
+<!-- 🧩 Leistungen -->
+<section id="leistungen">
+  <div class="wrap">
+    <p class="eyebrow" data-de="Leistungen" data-en="Services">Leistungen</p>
+    <h2 data-de="Fünf Wege zum fertigen Produkt" data-en="Five ways to a finished product">Fünf Wege zum fertigen Produkt</h2>
+    <p class="lead" data-de="Wählen Sie ein Ziel. Die passenden Bausteine schlagen wir im Baukasten vor." data-en="Pick a goal. We suggest the matching blocks in the configurator.">Wählen Sie ein Ziel. Die passenden Bausteine schlagen wir im Baukasten vor.</p>
+    <div class="grid grid-3">
+      <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3 data-de="MVP in 4 Wochen" data-en="MVP in 4 weeks">MVP in 4 Wochen</h3><p data-de="Von der Idee zum lauffähigen Produkt mit Texten, die erklären und überzeugen." data-en="From idea to a working product, with copy that explains and convinces.">Von der Idee zum lauffähigen Produkt mit Texten, die erklären und überzeugen.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🎯</div><h3 data-de="Conversion-Landingpage" data-en="Conversion landing page">Conversion-Landingpage</h3><p data-de="Eine Seite, ein Ziel: schnell, barrierefrei, ohne Tracker von Drittanbietern." data-en="One page, one goal: fast, accessible, no third-party trackers.">Eine Seite, ein Ziel: schnell, barrierefrei, ohne Tracker von Drittanbietern.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🤖</div><h3 data-de="KI-Integration und Automation" data-en="AI integration and automation">KI-Integration und Automation</h3><p data-de="KI dort, wo sie Arbeit spart: Texte, Dokumente, Abläufe." data-en="AI where it saves work: copy, documents, workflows.">KI dort, wo sie Arbeit spart: Texte, Dokumente, Abläufe.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📊</div><h3 data-de="SaaS-Dashboard" data-en="SaaS dashboard">SaaS-Dashboard</h3><p data-de="Ihre Kennzahlen an einem Ort, verständlich beschriftet." data-en="Your metrics in one place, clearly labelled.">Ihre Kennzahlen an einem Ort, verständlich beschriftet.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🛠️</div><h3 data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</h3><p data-de="Papier und Tabellen werden zu einer Web-App, die Ihr Team wirklich nutzt." data-en="Paper and spreadsheets become a web app your team actually uses.">Papier und Tabellen werden zu einer Web-App, die Ihr Team wirklich nutzt.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">✍️</div><h3 data-de="Nur Copy" data-en="Copy only">Nur Copy</h3><p data-de="Landingpage-Texte, E-Mail-Strecken, Pitch Decks und Microcopy, auf Deutsch und Englisch." data-en="Landing page copy, email sequences, pitch decks and microcopy, in German and English.">Landingpage-Texte, E-Mail-Strecken, Pitch Decks und Microcopy, auf Deutsch und Englisch.</p></article>
     </div>
   </div>
-</div>
-</div>
+</section>
 
-<!-- TEAM -->
-<div id="team" class="team-wrap">
-<div class="team-inner">
-  <div class="section-tag">Das Team</div>
-  <div class="section-title">Zwei Spezialisten.<br>Ein Ziel.</div>
-  <div class="team-grid">
-    <div class="team-card">
-      <div class="team-role">Fullstack Development</div>
-      <div class="team-name">Tomasz Szafrański</div>
-      <div class="team-title">Senior Developer · React · .NET · Mobile</div>
-      <div class="team-skills">
-        <span class="skill-tag hot">React</span>
-        <span class="skill-tag hot">Angular</span>
-        <span class="skill-tag hot">.NET / C#</span>
-        <span class="skill-tag">React Native</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">SQLite</span>
-        <span class="skill-tag">REST APIs</span>
-      </div>
-      <div class="team-bio">Fullstack-Entwickler mit Erfahrung in Enterprise-Projekten und MVPs. Baut sauber, denkt in Systemen, liefert pünktlich.</div>
+<!-- 🧱 Baukasten -->
+<section id="baukasten">
+  <div class="wrap">
+    <p class="eyebrow" data-de="Baukasten" data-en="Configurator">Baukasten</p>
+    <h2 data-de="Stellen Sie Ihr Projekt zusammen" data-en="Build your project">Stellen Sie Ihr Projekt zusammen</h2>
+    <p class="lead" data-de="Tippen Sie die Bausteine an, die Sie brauchen. Je klarer die Auswahl, desto genauer wird die Schätzung und desto schneller das Angebot." data-en="Tap the blocks you need. The clearer your selection, the more precise the estimate and the faster the proposal.">Tippen Sie die Bausteine an, die Sie brauchen. Je klarer die Auswahl, desto genauer wird die Schätzung und desto schneller das Angebot.</p>
+
+    <div class="builder-part">
+      <h3><span aria-hidden="true">✍️</span> <span data-de="Copy-Bausteine" data-en="Copy blocks">Copy-Bausteine</span></h3>
+      <div class="modules" id="mods-copy"></div>
     </div>
-    <div class="team-card">
-      <div class="team-role">Copy & KI-Integration</div>
-      <div class="team-name">André Schwarz</div>
-      <div class="team-title">Copywriter · Digitalisierung · ASGlobal Frankfurt</div>
-      <div class="team-skills">
-        <span class="skill-tag hot">Conversion Copy</span>
-        <span class="skill-tag hot">Claude AI</span>
-        <span class="skill-tag hot">Landingpages</span>
-        <span class="skill-tag">Ghostwriting</span>
-        <span class="skill-tag">DE / EN</span>
-        <span class="skill-tag">GEO 2026</span>
-        <span class="skill-tag">SEO-Copy</span>
+    <div class="builder-part">
+      <h3><span aria-hidden="true">💻</span> <span data-de="Code-Bausteine" data-en="Code blocks">Code-Bausteine</span></h3>
+      <div class="modules" id="mods-code"></div>
+    </div>
+
+    <div class="builder-part">
+      <details class="deep" id="deep">
+        <summary><span aria-hidden="true">🧑‍💻</span>&nbsp;<span data-de="Technischer Deep-Dive für CTOs und Dev-Leads (optional)" data-en="Technical deep dive for CTOs and dev leads (optional)">Technischer Deep-Dive für CTOs und Dev-Leads (optional)</span></summary>
+        <div id="tech"></div>
+      </details>
+    </div>
+
+    <div class="result">
+      <div class="estimate" aria-live="polite">
+        <dl>
+          <div><dt data-de="Aufwand (Schätzung)" data-en="Effort (estimate)">Aufwand (Schätzung)</dt><dd><span class="num" id="est-days">–</span> <span data-de="Personentage" data-en="person-days">Personentage</span></dd></div>
+          <div><dt data-de="Dauer (Schätzung)" data-en="Duration (estimate)">Dauer (Schätzung)</dt><dd><span class="num" id="est-weeks">–</span> <span data-de="Wochen" data-en="weeks">Wochen</span></dd></div>
+        </dl>
+        <p class="small" style="margin-top:1rem" data-de="Grobe Richtwerte für die Planung, kein Angebot. Copy und Code laufen parallel; eine Woche für Briefing und Konzept ist eingerechnet." data-en="Rough planning figures, not a quote. Copy and code run in parallel; one week for briefing and concept is included.">Grobe Richtwerte für die Planung, kein Angebot. Copy und Code laufen parallel; eine Woche für Briefing und Konzept ist eingerechnet.</p>
+        <a class="btn btn-primary" href="#briefing" data-de="Mit dieser Auswahl weiter →" data-en="Continue with this selection →">Mit dieser Auswahl weiter →</a>
       </div>
-      <div class="team-bio">Texter mit Direktvertriebshintergrund — weiß was verkauft, weil er es selbst getan hat. Digitalisiert nebenbei Hotels und schreibt Wahlprogramme.</div>
+      <div class="terminal" role="status" aria-label="Pre-Flight-Check">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div id="terminal"></div>
+      </div>
     </div>
   </div>
-</div>
-</div>
+</section>
 
-<!-- KONTAKT -->
-<div id="kontakt" class="contact-wrap">
-<div class="contact-inner">
-  <div class="section-tag">Zusammenarbeit</div>
-  <div class="section-title">Projekt anfragen.</div>
-  <div class="contact-grid">
-
-    <div class="contact-form">
-      <form onsubmit="sendMail(event)">
-        <div class="form-field">
-          <label class="form-label">Name</label>
-          <input class="form-input" id="f-name" type="text" placeholder="Ihr Name" required>
-        </div>
-        <div class="form-field">
-          <label class="form-label">E-Mail</label>
-          <input class="form-input" id="f-email" type="email" placeholder="ihre@email.de" required>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Interesse</label>
-          <select class="form-select" id="f-interest">
-            <option>KI-Lebenslauf Optimizer</option>
-            <option>Value Bet Dashboard</option>
-            <option>IT Recruiting Platform</option>
-            <option>Conversion Copy & Brand</option>
-            <option>Digitalisierung Hospitality</option>
-            <option>MVP in 4 Wochen</option>
-            <option>Anderes Projekt</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Nachricht</label>
-          <textarea class="form-textarea" id="f-msg" placeholder="Kurz beschreiben worum es geht..." required></textarea>
-        </div>
-        <button type="submit" class="form-submit">Nachricht senden →</button>
-      </form>
-    </div>
-
-    <div class="contact-info-block">
-      <div class="contact-info-title">Direkt ansprechen.</div>
-      <div class="contact-info-sub">Kein langer Fragebogen, kein Agentur-Overhead. Kurze Nachricht reicht — wir melden uns innerhalb von 24 Stunden mit einer ehrlichen Einschätzung.</div>
-      <ul class="contact-list">
-        <li><span class="ci-icon">✍️</span><span>André: <a href="mailto:andre.schwarz1@t-online.de">andre.schwarz1@t-online.de</a></span></li>
-        <li><span class="ci-icon">📱</span><span>WhatsApp: <a href="https://wa.me/491634692255">+49 163 469 2255</a></span></li>
-        <li><span class="ci-icon">📍</span><span>Frankfurt am Main · Remote möglich</span></li>
-        <li><span class="ci-icon">⚡</span><span>Antwort innerhalb 24h</span></li>
-      </ul>
-    </div>
-
+<!-- 🗓️ Ablauf -->
+<section id="ablauf">
+  <div class="wrap">
+    <p class="eyebrow" data-de="Ablauf" data-en="Process">Ablauf</p>
+    <h2 data-de="Vier Schritte, kein Leerlauf" data-en="Four steps, no idle time">Vier Schritte, kein Leerlauf</h2>
+    <ol class="steps">
+      <li><h3 data-de="Briefing" data-en="Briefing">Briefing</h3><p data-de="Sie senden den Baukasten, wir melden uns innerhalb von 24 Stunden (werktags)." data-en="You send the configuration; we reply within 24 hours (business days).">Sie senden den Baukasten, wir melden uns innerhalb von 24 Stunden (werktags).</p></li>
+      <li><h3 data-de="Konzept" data-en="Concept">Konzept</h3><p data-de="Architektur und Textstruktur entstehen gemeinsam. Sie geben frei." data-en="Architecture and copy structure are planned together. You approve.">Architektur und Textstruktur entstehen gemeinsam. Sie geben frei.</p></li>
+      <li><h3 data-de="Produktion" data-en="Production">Produktion</h3><p data-de="Copy und Code parallel, mit wöchentlichem Zwischenstand." data-en="Copy and code in parallel, with a weekly update.">Copy und Code parallel, mit wöchentlichem Zwischenstand.</p></li>
+      <li><h3 data-de="Launch" data-en="Launch">Launch</h3><p data-de="Livegang, Tests und Feinschliff bis zur Abnahme." data-en="Go-live, testing and polishing until sign-off.">Livegang, Tests und Feinschliff bis zur Abnahme.</p></li>
+    </ol>
   </div>
-</div>
-</div>
+</section>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-copy">© 2025 Copy Code Agency · ASGlobal Frankfurt · Tomasz Szafrański & André Schwarz</div>
-    <ul class="footer-links">
-      <li><a href="#produkte">Produkte</a></li>
-      <li><a href="#team">Team</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-      <li><a href="https://intelligentresponder-max.github.io/texter-portfolio/" target="_blank">Portfolio André</a></li>
-    </ul>
+<!-- 👥 Team -->
+<section id="team">
+  <div class="wrap">
+    <p class="eyebrow" data-de="Team" data-en="Team">Team</p>
+    <h2 data-de="Ein Kollektiv statt einer Einzelperson" data-en="A collective, not a single freelancer">Ein Kollektiv statt einer Einzelperson</h2>
+    <p class="lead" data-de="Hinter jedem Projekt stehen Senior-Entwickler und Conversion-Texter aus unserem Pool. Wir besetzen je nach Aufgabe; fällt jemand aus, übernimmt eine gleich qualifizierte Person. Bei größeren Projekten nennen wir das Team im Angebot." data-en="Every project is staffed from our pool of senior developers and conversion copywriters. We match people to the task; if someone is unavailable, an equally qualified colleague steps in. For larger projects the proposal names the team.">Hinter jedem Projekt stehen Senior-Entwickler und Conversion-Texter aus unserem Pool. Wir besetzen je nach Aufgabe; fällt jemand aus, übernimmt eine gleich qualifizierte Person. Bei größeren Projekten nennen wir das Team im Angebot.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon" aria-hidden="true">✍️</div><h3 data-de="Redaktion und Copy" data-en="Editorial and copy">Redaktion und Copy</h3><p data-de="Conversion-Texte DE/EN, Tonalität, Microcopy." data-en="Conversion copy DE/EN, tone of voice, microcopy.">Conversion-Texte DE/EN, Tonalität, Microcopy.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">🏗️</div><h3 data-de="Lead Development" data-en="Lead development">Lead Development</h3><p data-de="Architektur, MVPs, Frontend." data-en="Architecture, MVPs, frontend.">Architektur, MVPs, Frontend.</p></div>
+      <div class="card"><div class="icon" aria-hidden="true">🗄️</div><h3 data-de="Backend und Daten" data-en="Backend and data">Backend und Daten</h3><p data-de="APIs, Datenbanken, Infrastruktur in der EU." data-en="APIs, databases, EU infrastructure.">APIs, Datenbanken, Infrastruktur in der EU.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 📨 Briefing -->
+<section id="briefing">
+  <div class="wrap">
+    <p class="eyebrow" data-de="Briefing" data-en="Brief">Briefing</p>
+    <h2 data-de="Senden Sie uns Ihr Projekt" data-en="Send us your project">Senden Sie uns Ihr Projekt</h2>
+    <p class="lead" data-de="Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen." data-en="Your configurator selection is attached automatically. Please don't enter passwords or credentials.">Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen.</p>
+    <form id="brief-form" novalidate>
+      <div class="row">
+        <div class="field"><label class="f" for="f-name" data-de="Name *" data-en="Name *">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label class="f" for="f-email" data-de="E-Mail *" data-en="Email *">E-Mail *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="f" for="f-company" data-de="Firma" data-en="Company">Firma</label><input type="text" id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label class="f" for="f-role" data-de="Ihre Rolle" data-en="Your role">Ihre Rolle</label><input type="text" id="f-role" name="role" autocomplete="organization-title"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="f" for="f-goal" data-de="Hauptziel" data-en="Main goal">Hauptziel</label>
+          <select id="f-goal" name="goal">
+            <option value="MVP" data-de="MVP in 4 Wochen" data-en="MVP in 4 weeks">MVP in 4 Wochen</option>
+            <option value="Landingpage" data-de="Conversion-Landingpage" data-en="Conversion landing page">Conversion-Landingpage</option>
+            <option value="KI" data-de="KI-Integration und Automation" data-en="AI integration and automation">KI-Integration und Automation</option>
+            <option value="Dashboard" data-de="SaaS-Dashboard" data-en="SaaS dashboard">SaaS-Dashboard</option>
+            <option value="Prozess" data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</option>
+            <option value="Copy" data-de="Nur Copy" data-en="Copy only">Nur Copy</option>
+          </select></div>
+        <div class="field"><label class="f" for="f-channel" data-de="Bevorzugter Kanal" data-en="Preferred channel">Bevorzugter Kanal</label>
+          <select id="f-channel" name="channel">
+            <option value="E-Mail" data-de="E-Mail" data-en="Email">E-Mail</option>
+            <option value="Videocall" data-de="Videocall" data-en="Video call">Videocall</option>
+            <option value="Telefon" data-de="Telefon" data-en="Phone">Telefon</option>
+          </select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="f" for="f-time" data-de="Zeitrahmen" data-en="Timeline">Zeitrahmen</label>
+          <select id="f-time" name="timeline">
+            <option value="1 Monat" data-de="innerhalb 1 Monat" data-en="within 1 month">innerhalb 1 Monat</option>
+            <option value="1-3 Monate" data-de="1 bis 3 Monate" data-en="1 to 3 months">1 bis 3 Monate</option>
+            <option value="offen" data-de="noch offen" data-en="not fixed yet">noch offen</option>
+          </select></div>
+        <div class="field"><label class="f" for="f-budget" data-de="Budgetrahmen" data-en="Budget range">Budgetrahmen</label>
+          <select id="f-budget" name="budget">
+            <option value="unter 5.000 €" data-de="unter 5.000 €" data-en="under €5,000">unter 5.000 €</option>
+            <option value="5.000–15.000 €" data-de="5.000–15.000 €" data-en="€5,000–15,000">5.000–15.000 €</option>
+            <option value="über 15.000 €" data-de="über 15.000 €" data-en="over €15,000">über 15.000 €</option>
+            <option value="offen" data-de="noch offen" data-en="not fixed yet">noch offen</option>
+          </select></div>
+      </div>
+      <div class="field"><label class="f" for="f-msg" data-de="Idee, Zielgruppe und Kernproblem *" data-en="Idea, audience and core problem *">Idee, Zielgruppe und Kernproblem *</label><textarea id="f-msg" name="message" required></textarea></div>
+      <div class="field"><label class="checks" style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" id="f-consent" required> <span data-de="Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *" data-en="I agree that my details are used to process this enquiry (see privacy policy). *">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *</span></label></div>
+      <button type="submit" class="btn btn-primary" data-de="Briefing senden →" data-en="Send brief →">Briefing senden →</button>
+      <div class="status" id="form-status" role="alert"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Copy &amp; Code Agency · Frankfurt am Main</p>
+    <p><a href="impressum.html" data-de="Impressum" data-en="Legal notice">Impressum</a> · <a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a> · <a href="mailto:andre.schwarz1@t-online.de">andre.schwarz1@t-online.de</a></p>
   </div>
 </footer>
-
-<script>
-function sendMail(e) {
-  e.preventDefault();
-  const name = document.getElementById('f-name').value;
-  const email = document.getElementById('f-email').value;
-  const interest = document.getElementById('f-interest').value;
-  const msg = document.getElementById('f-msg').value;
-  const subject = encodeURIComponent('Copy Code Agency — Anfrage: ' + interest);
-  const body = encodeURIComponent(
-    'Name: ' + name + '\n' +
-    'E-Mail: ' + email + '\n' +
-    'Interesse: ' + interest + '\n\n' +
-    'Nachricht:\n' + msg
-  );
-  window.location.href = 'mailto:andre.schwarz1@t-online.de?subject=' + subject + '&body=' + body;
-}
-
-// Reveal on scroll
-const reveals = document.querySelectorAll('.product,.process-step,.team-card');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.style.opacity = '1'; });
-}, {threshold:0.1});
-reveals.forEach(el => { el.style.transition = 'opacity .6s'; el.style.opacity = '0'; obs.observe(el); });
-</script>
+<script src="js/main.js"></script>
 </body>
 </html>
