@@ -24,22 +24,20 @@ Standardvorlage für Angebote auf Basis des Briefing-Formulars. Alles in `[eckig
 
 | Nr. | Baustein | Umfang | Aufwand | Preis (netto) |
 | --- | --- | --- | --- | --- |
-| C1 | Hero-Messaging | [Headline, Subline, Call-to-Action; 2 Varianten] | [x Tage] | [€] |
-| C2 | Landingpage-Verkaufstexte | [Anzahl Abschnitte, Wörter] | [x Tage] | [€] |
-| C3 | E-Mail-Funnel | [Anzahl E-Mails, Ziel der Strecke] | [x Tage] | [€] |
-| C4 | Pitch-Deck-Texte | [Anzahl Folien] | [x Tage] | [€] |
-| C5 | UI-Microcopy | [Buttons, Fehlermeldungen, Onboarding] | [x Tage] | [€] |
+| C1 | Hero-Messaging und Positionierung | [Kernbotschaft, Headline, Call-to-Action; 2 Varianten] | [x Tage] | [€] |
+| C2 | Landingpage-Verkaufstext und Funnel | [Anzahl Abschnitte, Funnel-Schritte] | [x Tage] | [€] |
+| C3 | E-Mail-Sequenzen und Pitch-Deck-Text | [Anzahl E-Mails, Anzahl Folien] | [x Tage] | [€] |
+| C4 | UI-Microcopy und UX-Content | [Buttons, Fehlermeldungen, Onboarding] | [x Tage] | [€] |
 
 ### 💻 Code-Bausteine
 
 | Nr. | Baustein | Umfang | Aufwand | Preis (netto) |
 | --- | --- | --- | --- | --- |
-| D1 | Fullstack-Architektur | [Stack laut Teil 2, z. B. TypeScript/Next.js oder Vanilla HTML/CSS/JS] | [x Tage] | [€] |
-| D2 | REST/GraphQL-API | [Endpunkte, Authentifizierung] | [x Tage] | [€] |
-| D3 | Datenbank-Setup | [PostgreSQL / SQLite / Supabase; Datenmodell] | [x Tage] | [€] |
-| D4 | Cloud-Infrastruktur und Deployment | [Hosting in der EU, Docker, CI] | [x Tage] | [€] |
-| D5 | KI-Integration | [Anwendungsfall, Modell, Datenfluss] | [x Tage] | [€] |
-| D6 | Dashboard | [Kennzahlen, Datenquellen] | [x Tage] | [€] |
+| D1 | Fullstack-Architektur (Vanilla/Node) | [Stack laut Teil 2 des Briefings] | [x Tage] | [€] |
+| D2 | REST- und GraphQL-API-Backend | [Endpunkte, Authentifizierung] | [x Tage] | [€] |
+| D3 | Datenbank-Setup und User-Login | [PostgreSQL/Redis, Datenmodell, Authentifizierung] | [x Tage] | [€] |
+| D4 | Cloud-Infrastruktur und CI/CD | [Docker, Hetzner/Vercel, automatische Tests] | [x Tage] | [€] |
+| D5 | Zusatz: KI-Integration oder Dashboard | [nur wenn das Hauptziel es verlangt] | [x Tage] | [€] |
 
 Nicht gewählte Bausteine aus beiden Tabellen streichen.
 

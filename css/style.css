@@ -105,7 +105,7 @@ details.deep summary{cursor:pointer;font-weight:700;min-height:44px;display:flex
 /* Formular */
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 label.f{display:block;font-weight:700;margin-bottom:.3rem}
-input[type=text],input[type=email],select,textarea{width:100%;min-height:44px;padding:.7rem .8rem;background:var(--surface-2);border:1px solid #5a5a5a;border-radius:8px;color:var(--text);font:inherit}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:44px;padding:.7rem .8rem;background:var(--surface-2);border:1px solid #5a5a5a;border-radius:8px;color:var(--text);font:inherit}
 textarea{min-height:140px;resize:vertical}
 .field{margin-bottom:1rem}
 .status{margin-top:1rem;padding:.8rem 1rem;border-radius:8px;display:none}

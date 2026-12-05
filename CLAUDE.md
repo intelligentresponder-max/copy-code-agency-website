@@ -11,7 +11,8 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `js/main.js` | Sprache, Bausteine (`MODULES`), Stack (`TECH`), Rechner, Terminal, Formular (`FORM_ENDPOINT`) |
 | `fonts/` | Inter und JetBrains Mono (SIL OFL, Lizenzen liegen dabei) |
 | `impressum.html`, `datenschutz.html` | Entwürfe mit markierten Platzhaltern |
-| `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C5, D1–D7 wie in `MODULES` |
+| `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C4, D1–D4 wie in `MODULES` und im PDF-Formular |
+| `assets/onboarding_form_copy_and_code.pdf` | Briefing-Formular zum Ausdrucken (DE/EN); Felder und Bausteine der Website folgen diesem Formular |
 | `docs/BILD_PROMPTS.md` | Bild-Prompts mit Alt-Texten für spätere Grafiken |
 
 ## 📏 Regeln

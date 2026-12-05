@@ -74,7 +74,7 @@
 <section id="leistungen">
   <div class="wrap">
     <p class="eyebrow" data-de="Leistungen" data-en="Services">Leistungen</p>
-    <h2 data-de="Fünf Wege zum fertigen Produkt" data-en="Five ways to a finished product">Fünf Wege zum fertigen Produkt</h2>
+    <h2 data-de="Sechs Wege zum fertigen Produkt" data-en="Six ways to a finished product">Sechs Wege zum fertigen Produkt</h2>
     <p class="lead" data-de="Wählen Sie ein Ziel. Die passenden Bausteine schlagen wir im Baukasten vor." data-en="Pick a goal. We suggest the matching blocks in the configurator.">Wählen Sie ein Ziel. Die passenden Bausteine schlagen wir im Baukasten vor.</p>
     <div class="grid grid-3">
       <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3 data-de="MVP in 4 Wochen" data-en="MVP in 4 weeks">MVP in 4 Wochen</h3><p data-de="Von der Idee zum lauffähigen Produkt mit Texten, die erklären und überzeugen." data-en="From idea to a working product, with copy that explains and convinces.">Von der Idee zum lauffähigen Produkt mit Texten, die erklären und überzeugen.</p></article>
@@ -82,7 +82,7 @@
       <article class="card"><div class="icon" aria-hidden="true">🤖</div><h3 data-de="KI-Integration und Automation" data-en="AI integration and automation">KI-Integration und Automation</h3><p data-de="KI dort, wo sie Arbeit spart: Texte, Dokumente, Abläufe." data-en="AI where it saves work: copy, documents, workflows.">KI dort, wo sie Arbeit spart: Texte, Dokumente, Abläufe.</p></article>
       <article class="card"><div class="icon" aria-hidden="true">📊</div><h3 data-de="SaaS-Dashboard" data-en="SaaS dashboard">SaaS-Dashboard</h3><p data-de="Ihre Kennzahlen an einem Ort, verständlich beschriftet." data-en="Your metrics in one place, clearly labelled.">Ihre Kennzahlen an einem Ort, verständlich beschriftet.</p></article>
       <article class="card"><div class="icon" aria-hidden="true">🛠️</div><h3 data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</h3><p data-de="Papier und Tabellen werden zu einer Web-App, die Ihr Team wirklich nutzt." data-en="Paper and spreadsheets become a web app your team actually uses.">Papier und Tabellen werden zu einer Web-App, die Ihr Team wirklich nutzt.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">✍️</div><h3 data-de="Nur Copy" data-en="Copy only">Nur Copy</h3><p data-de="Landingpage-Texte, E-Mail-Strecken, Pitch Decks und Microcopy, auf Deutsch und Englisch." data-en="Landing page copy, email sequences, pitch decks and microcopy, in German and English.">Landingpage-Texte, E-Mail-Strecken, Pitch Decks und Microcopy, auf Deutsch und Englisch.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">🔧</div><h3 data-de="Bestehendes überarbeiten" data-en="Refactor what exists">Bestehendes überarbeiten</h3><p data-de="Vorhandenen Code oder vorhandene Texte prüfen, aufräumen und schneller machen." data-en="Review, clean up and speed up existing code or copy.">Vorhandenen Code oder vorhandene Texte prüfen, aufräumen und schneller machen.</p></article>
     </div>
   </div>
 </section>
@@ -107,6 +107,7 @@
       <details class="deep" id="deep">
         <summary><span aria-hidden="true">🧑‍💻</span>&nbsp;<span data-de="Technischer Deep-Dive für CTOs und Dev-Leads (optional)" data-en="Technical deep dive for CTOs and dev leads (optional)">Technischer Deep-Dive für CTOs und Dev-Leads (optional)</span></summary>
         <div id="tech"></div>
+        <div class="field"><label class="f" for="f-tech" data-de="Schnittstellen, vorhandene Repositories und Architektur-Vorgaben" data-en="APIs, existing repositories and architecture notes">Schnittstellen, vorhandene Repositories und Architektur-Vorgaben</label><textarea id="f-tech" name="technical" form="brief-form"></textarea></div>
       </details>
     </div>
 
@@ -160,6 +161,7 @@
     <p class="eyebrow" data-de="Briefing" data-en="Brief">Briefing</p>
     <h2 data-de="Senden Sie uns Ihr Projekt" data-en="Send us your project">Senden Sie uns Ihr Projekt</h2>
     <p class="lead" data-de="Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen." data-en="Your configurator selection is attached automatically. Please don't enter passwords or credentials.">Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen.</p>
+    <p><a class="btn" href="assets/onboarding_form_copy_and_code.pdf" download><span aria-hidden="true">📄</span>&nbsp;<span data-de="Formular als PDF (DE/EN, zum Ausdrucken)" data-en="Form as PDF (DE/EN, printable)">Formular als PDF (DE/EN, zum Ausdrucken)</span></a></p>
     <form id="brief-form" novalidate>
       <div class="row">
         <div class="field"><label class="f" for="f-name" data-de="Name *" data-en="Name *">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
@@ -167,7 +169,16 @@
       </div>
       <div class="row">
         <div class="field"><label class="f" for="f-company" data-de="Firma" data-en="Company">Firma</label><input type="text" id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label class="f" for="f-role" data-de="Ihre Rolle" data-en="Your role">Ihre Rolle</label><input type="text" id="f-role" name="role" autocomplete="organization-title"></div>
+        <div class="field"><label class="f" for="f-phone" data-de="Telefon" data-en="Phone">Telefon</label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="f" for="f-role" data-de="Rolle im Projekt" data-en="Role">Rolle im Projekt</label>
+          <select id="f-role" name="role">
+            <option value="Gründer" data-de="Gründer/in" data-en="Founder">Gründer/in</option>
+            <option value="PM" data-de="Projektmanagement" data-en="Project manager">Projektmanagement</option>
+            <option value="CTO" data-de="CTO / Tech-Lead" data-en="CTO / tech lead">CTO / Tech-Lead</option>
+            <option value="Andere" data-de="Andere" data-en="Other">Andere</option>
+          </select></div>
       </div>
       <div class="row">
         <div class="field"><label class="f" for="f-goal" data-de="Hauptziel" data-en="Main goal">Hauptziel</label>
@@ -177,29 +188,20 @@
             <option value="KI" data-de="KI-Integration und Automation" data-en="AI integration and automation">KI-Integration und Automation</option>
             <option value="Dashboard" data-de="SaaS-Dashboard" data-en="SaaS dashboard">SaaS-Dashboard</option>
             <option value="Prozess" data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</option>
-            <option value="Copy" data-de="Nur Copy" data-en="Copy only">Nur Copy</option>
+            <option value="Überarbeiten" data-de="Bestehenden Code oder Copy überarbeiten" data-en="Refactor existing app or copy">Bestehenden Code oder Copy überarbeiten</option>
           </select></div>
         <div class="field"><label class="f" for="f-channel" data-de="Bevorzugter Kanal" data-en="Preferred channel">Bevorzugter Kanal</label>
           <select id="f-channel" name="channel">
             <option value="E-Mail" data-de="E-Mail" data-en="Email">E-Mail</option>
-            <option value="Videocall" data-de="Videocall" data-en="Video call">Videocall</option>
-            <option value="Telefon" data-de="Telefon" data-en="Phone">Telefon</option>
+                        <option value="Anruf" data-de="Anruf" data-en="Call">Anruf</option>
+            <option value="Slack" data-de="Slack" data-en="Slack">Slack</option>
           </select></div>
       </div>
       <div class="row">
         <div class="field"><label class="f" for="f-time" data-de="Zeitrahmen" data-en="Timeline">Zeitrahmen</label>
-          <select id="f-time" name="timeline">
-            <option value="1 Monat" data-de="innerhalb 1 Monat" data-en="within 1 month">innerhalb 1 Monat</option>
-            <option value="1-3 Monate" data-de="1 bis 3 Monate" data-en="1 to 3 months">1 bis 3 Monate</option>
-            <option value="offen" data-de="noch offen" data-en="not fixed yet">noch offen</option>
-          </select></div>
+          <input type="text" id="f-time" name="timeline" data-de-ph="z. B. 4 Wochen / Q1" data-en-ph="e.g. 4 weeks / Q1" placeholder="z. B. 4 Wochen / Q1"></div>
         <div class="field"><label class="f" for="f-budget" data-de="Budgetrahmen" data-en="Budget range">Budgetrahmen</label>
-          <select id="f-budget" name="budget">
-            <option value="unter 5.000 €" data-de="unter 5.000 €" data-en="under €5,000">unter 5.000 €</option>
-            <option value="5.000–15.000 €" data-de="5.000–15.000 €" data-en="€5,000–15,000">5.000–15.000 €</option>
-            <option value="über 15.000 €" data-de="über 15.000 €" data-en="over €15,000">über 15.000 €</option>
-            <option value="offen" data-de="noch offen" data-en="not fixed yet">noch offen</option>
-          </select></div>
+          <input type="text" id="f-budget" name="budget" data-de-ph="z. B. 5.000–15.000 €" data-en-ph="e.g. €5k–15k" placeholder="z. B. 5.000–15.000 €"></div>
       </div>
       <div class="field"><label class="f" for="f-msg" data-de="Idee, Zielgruppe und Kernproblem *" data-en="Idea, audience and core problem *">Idee, Zielgruppe und Kernproblem *</label><textarea id="f-msg" name="message" required></textarea></div>
       <div class="field"><label class="checks" style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" id="f-consent" required> <span data-de="Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *" data-en="I agree that my details are used to process this enquiry (see privacy policy). *">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *</span></label></div>

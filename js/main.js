@@ -10,25 +10,21 @@
 
   // Bausteine mit Aufwand in Personentagen [min, max]. Richtwerte, gleiche IDs wie vorlagen/angebot-baukasten.md.
   var MODULES = [
-    { id: "C1", kind: "copy", min: 1, max: 2, de: ["Hero-Messaging", "Headline, Subline, Call-to-Action"], en: ["Hero messaging", "Headline, subline, call to action"] },
-    { id: "C2", kind: "copy", min: 2, max: 4, de: ["Landingpage-Texte", "Alle Abschnitte einer Verkaufsseite"], en: ["Landing page copy", "Every section of a sales page"] },
-    { id: "C3", kind: "copy", min: 2, max: 3, de: ["E-Mail-Funnel", "Willkommens- oder Verkaufsstrecke"], en: ["Email funnel", "Welcome or sales sequence"] },
-    { id: "C4", kind: "copy", min: 1, max: 2, de: ["Pitch-Deck-Texte", "Folientexte für Investoren oder Kunden"], en: ["Pitch deck copy", "Slide copy for investors or clients"] },
-    { id: "C5", kind: "copy", min: 1, max: 2, de: ["UI-Microcopy", "Buttons, Fehlermeldungen, Onboarding"], en: ["UI microcopy", "Buttons, error messages, onboarding"] },
-    { id: "D1", kind: "code", min: 5, max: 10, de: ["Fullstack-Web-App", "Frontend, Backend, Login"], en: ["Full-stack web app", "Frontend, backend, login"] },
-    { id: "D2", kind: "code", min: 3, max: 6, de: ["REST/GraphQL-API", "Schnittstellen mit Authentifizierung"], en: ["REST/GraphQL API", "Endpoints with authentication"] },
-    { id: "D3", kind: "code", min: 2, max: 4, de: ["Datenbank-Setup", "Datenmodell, Migrationen, Backups"], en: ["Database setup", "Data model, migrations, backups"] },
-    { id: "D4", kind: "code", min: 2, max: 3, de: ["Hosting und Deployment", "EU-Hosting, Docker, automatische Tests"], en: ["Hosting and deployment", "EU hosting, Docker, automated tests"] },
-    { id: "D5", kind: "code", min: 3, max: 6, de: ["KI-Integration", "KI-Funktion mit klarem Datenfluss"], en: ["AI integration", "AI feature with a clear data flow"] },
-    { id: "D6", kind: "code", min: 4, max: 8, de: ["Dashboard", "Kennzahlen und Datenquellen"], en: ["Dashboard", "Metrics and data sources"] },
-    { id: "D7", kind: "code", min: 1, max: 2, de: ["Formular-Anbindung", "Formulare mit Prüfung und Versand"], en: ["Form integration", "Forms with validation and delivery"] }
+    { id: "C1", kind: "copy", min: 1, max: 2, de: ["Hero-Messaging und Positionierung", "Kernbotschaft, Headline, Markenposition"], en: ["Hero pitch and brand positioning", "Core message, headline, brand position"] },
+    { id: "C2", kind: "copy", min: 3, max: 5, de: ["Landingpage-Verkaufstext und Funnel", "Verkaufsseite mit hoher Conversion"], en: ["Sales copywriting and funnel", "High-conversion sales page"] },
+    { id: "C3", kind: "copy", min: 2, max: 4, de: ["E-Mail-Sequenzen und Pitch-Deck-Text", "E-Mail-Strecken, Investoren-Pitch"], en: ["Email sequences and investor pitch", "Email flows, pitch deck copy"] },
+    { id: "C4", kind: "copy", min: 1, max: 2, de: ["UI-Microcopy und UX-Content", "Texte in der App: Buttons, Hinweise, Onboarding"], en: ["In-app UX writing and microcopy", "Buttons, hints, onboarding"] },
+    { id: "D1", kind: "code", min: 5, max: 10, de: ["Fullstack-Architektur (Vanilla/Node)", "Saubere Web-App, Frontend und Backend"], en: ["Clean full-stack architecture", "Web app, frontend and backend (Vanilla/Node)"] },
+    { id: "D2", kind: "code", min: 3, max: 6, de: ["REST- und GraphQL-API-Backend", "Schnelle Schnittstellen für Apps und Partner"], en: ["High-performance API backend", "REST and GraphQL endpoints"] },
+    { id: "D3", kind: "code", min: 3, max: 5, de: ["Datenbank-Setup und User-Login", "PostgreSQL/Redis und Authentifizierung"], en: ["Database setup and user auth", "PostgreSQL/Redis and authentication"] },
+    { id: "D4", kind: "code", min: 2, max: 3, de: ["Cloud-Infrastruktur und CI/CD", "Docker, Hetzner/Vercel, automatische Tests"], en: ["Cloud infrastructure and CI/CD", "Docker, Hetzner/Vercel, automated tests"] }
   ];
 
   var TECH = [
-    { group: ["Sprachen und Laufzeit", "Languages and runtime"], items: ["TypeScript / Node.js", "Python (FastAPI / Django)", "Go", "Vanilla HTML5 / CSS / JS"] },
-    { group: ["Frontend", "Frontend"], items: ["Next.js / React", "Vue.js / Nuxt", "Tailwind CSS", "Web Components"] },
-    { group: ["Datenbanken und Cache", "Databases and cache"], items: ["PostgreSQL", "Redis", "SQLite", "Supabase / Firebase"] },
-    { group: ["Infrastruktur und Qualität", "Infrastructure and quality"], items: ["Docker", "Vercel / Cloud", "Hetzner / Bare Metal", "TDD (PyTest / Jest)", "WCAG 2.1 AA", "DSGVO / GDPR"] }
+    { group: ["Programmiersprachen und Runtime", "Languages and runtime"], items: ["TypeScript / Node.js", "Python (FastAPI / Django / KI)", "Go", "Vanilla HTML5 / CSS / JS (Zero-Bloat)"] },
+    { group: ["Frontend und UI-Architektur", "Frontend and UI architecture"], items: ["Next.js / React", "Vue.js / Nuxt.js", "Tailwind CSS / CSS-Tokens", "Web Components / HTML5"] },
+    { group: ["Datenbank, Storage und Cache", "Database, storage and cache"], items: ["PostgreSQL", "Redis", "SQLite", "Supabase / Firebase"] },
+    { group: ["Infrastruktur, Deployment und Qualität", "Infrastructure, deployment and quality"], items: ["Docker", "Vercel / Netlify", "Hetzner / Bare Metal", "TDD (PyTest / Jest)", "WCAG 2.1 AA", "DSGVO (keine Tracker)"] }
   ];
 
   var store = {
@@ -46,6 +42,7 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-de]").forEach(function (el) { el.textContent = el.getAttribute("data-" + lang); });
+    document.querySelectorAll("[data-de-ph]").forEach(function (el) { el.setAttribute("placeholder", el.getAttribute("data-" + lang + "-ph")); });
     document.querySelectorAll("[data-de-aria]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + lang + "-aria")); });
     var t = $("lang-toggle");
     t.textContent = lang === "de" ? "EN" : "DE";
@@ -135,11 +132,11 @@
   function summary(data) {
     var e = estimate();
     return [
-      "Name: " + data.name, "E-Mail: " + data.email, "Firma: " + (data.company || "-"), "Rolle: " + (data.role || "-"),
+      "Name: " + data.name, "E-Mail: " + data.email, "Telefon: " + (data.phone || "-"), "Firma: " + (data.company || "-"), "Rolle: " + data.role,
       "Hauptziel: " + data.goal, "Kanal: " + data.channel, "Zeitrahmen: " + data.timeline, "Budget: " + data.budget,
       "Bausteine: " + (data.modules.join(", ") || "-"), "Stack: " + (data.tech.join(", ") || "-"),
       "Schätzung: " + (e.any ? range(e.days) + " Personentage, " + range(e.weeks) + " Wochen" : "-"),
-      "Sprache: " + data.lang, "", "Nachricht:", data.message
+      "Sprache: " + data.lang, "", "Idee, Zielgruppe, Kernproblem:", data.message, "", "Technische Hinweise:", data.technical || "-"
     ].join("\n");
   }
   function show(ok, text) {
@@ -150,9 +147,9 @@
     ev.preventDefault();
     var f = ev.target, el = f.elements;
     var data = {
-      name: el.name.value.trim(), email: el.email.value.trim(), company: el.company.value.trim(), role: el.role.value.trim(),
+      name: el.name.value.trim(), email: el.email.value.trim(), phone: el.phone.value.trim(), company: el.company.value.trim(), role: el.role.value,
       goal: el.goal.value, channel: el.channel.value, timeline: el.timeline.value, budget: el.budget.value,
-      message: el.message.value.trim(), modules: Array.from(picked).sort(), tech: Array.from(tech), lang: lang
+      message: el.message.value.trim(), technical: el.technical.value.trim(), modules: Array.from(picked).sort(), tech: Array.from(tech), lang: lang
     };
     if (!data.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) || !data.message) {
       return show(false, L("Bitte Name, eine gültige E-Mail-Adresse und eine kurze Beschreibung angeben.", "Please enter your name, a valid email address and a short description."));
