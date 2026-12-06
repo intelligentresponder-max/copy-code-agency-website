@@ -1,0 +1,18 @@
+# Änderungsprotokoll
+
+Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
+
+## 2026-12-06
+- Qualitäts-Check `tools/pruefen.py` mit automatischer Prüfung bei jedem Pull Request (GitHub Actions), PR-Vorlage, dieses Protokoll.
+- Ideenkatalog `ideen.html` mit 21 Geschäftsideen, Blog (`blog/`) mit Beiträgen zu Value-Bet-Tool und Preflight-Check, Einstieg „Ideen & Blog“ auf der Startseite.
+- Sitemap (`sitemap.xml`) und `robots.txt`.
+- Hinweisband „Im Aufbau“ entfernt.
+
+## 2026-12-05
+- Neue Website nach dem Claude-Code-Framework: DE/EN, Baukasten C1–C4 und D1–D4, Rechner, Preflight-Terminal, Briefing-Formular passend zum PDF.
+- Vorlagen für Bestätigungs-E-Mails und Angebot (`vorlagen/`).
+
+## Offen
+- `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen.
+- Impressum und Datenschutz: Platzhalter füllen und rechtlich prüfen lassen.
+- Grafiken aus `docs/BILD_PROMPTS.md` erzeugen.
