@@ -9,6 +9,9 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `index.html` | Startseite; jeder sichtbare Text hat `data-de` und `data-en` |
 | `css/style.css` | Gestaltung, lokale Schriften über `@font-face` |
 | `js/main.js` | Sprache, Bausteine (`MODULES`), Stack (`TECH`), Rechner, Terminal, Formular (`FORM_ENDPOINT`) |
+| `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
+| `blog/` | Blog (Übersicht nach Themen, Beiträge als eigene HTML-Dateien mit `data-de`/`data-en`) |
+| `sitemap.xml`, `robots.txt` | Bei neuen Seiten die Sitemap ergänzen |
 | `fonts/` | Inter und JetBrains Mono (SIL OFL, Lizenzen liegen dabei) |
 | `impressum.html`, `datenschutz.html` | Entwürfe mit markierten Platzhaltern |
 | `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C4, D1–D4 wie in `MODULES` und im PDF-Formular |
@@ -21,6 +24,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 - Bedienelemente mindestens 44 px hoch, sichtbarer Fokus, WCAG 2.1 AA.
 - localStorage nur für Sprache und Auswahl, immer in `try/catch`.
 - Bausteine ändern: `MODULES` in `js/main.js` und `vorlagen/angebot-baukasten.md` gemeinsam anpassen.
+- Neue Blog-Beiträge: Kopf und Fuß von `blog/preflight-check.html` übernehmen, Übersicht `blog/index.html` und `sitemap.xml` ergänzen.
 - Keine Preise auf der Website; Aufwand nur als „Schätzung, kein Angebot“.
 - Arbeitsweise: eigener Zweig, Entwurf-PR, keine Schlüssel oder Personendaten im Repo.
 
