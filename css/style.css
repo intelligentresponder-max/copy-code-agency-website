@@ -32,7 +32,6 @@ p{margin:0 0 1em}
 section{padding:5rem 0;border-top:1px solid var(--border)}
 
 /* Hinweisband */
-.notice{background:#3a1d12;color:#ffd9cc;text-align:center;font:400 .85rem/1.5 var(--mono);padding:.5rem 1rem}
 
 /* Kopf */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
