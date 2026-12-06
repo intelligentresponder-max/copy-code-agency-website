@@ -12,6 +12,8 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
 | `blog/` | Blog (Übersicht nach Themen, Beiträge als eigene HTML-Dateien mit `data-de`/`data-en`) |
 | `sitemap.xml`, `robots.txt` | Bei neuen Seiten die Sitemap ergänzen |
+| `tools/pruefen.py` | Qualitäts-Check (läuft auch in GitHub Actions): Regeln aus diesem Dokument, Links, Sitemap |
+| `CHANGELOG.md` | Änderungsprotokoll, bei jeder Änderung ergänzen |
 | `fonts/` | Inter und JetBrains Mono (SIL OFL, Lizenzen liegen dabei) |
 | `impressum.html`, `datenschutz.html` | Entwürfe mit markierten Platzhaltern |
 | `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C4, D1–D4 wie in `MODULES` und im PDF-Formular |
@@ -27,6 +29,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 - Neue Blog-Beiträge: Kopf und Fuß von `blog/preflight-check.html` übernehmen, Übersicht `blog/index.html` und `sitemap.xml` ergänzen.
 - Keine Preise auf der Website; Aufwand nur als „Schätzung, kein Angebot“.
 - Arbeitsweise: eigener Zweig, Entwurf-PR, keine Schlüssel oder Personendaten im Repo.
+- Vor jedem Push `python3 tools/pruefen.py` ausführen, danach `CHANGELOG.md` ergänzen. Rot heißt: erst beheben, dann mergen.
 
 ## ⏳ Offen
 - `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen; bis dahin öffnet das Formular das E-Mail-Programm.
