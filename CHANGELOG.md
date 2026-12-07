@@ -3,6 +3,8 @@
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
 ## 2026-12-07
+- Hero geschärft: Nutzen-Headline „Websites und Apps, die verkaufen.“, kürzerer Lead, CTA „Projekt zusammenstellen“, Vertrauenszeile (24 h, keine Tracker/EU, DE/EN).
+- Leistungs-Karten klickbar: Klick wählt Hauptziel und passende Bausteine vor und springt zum Baukasten.
 - Startseite nach Verkaufsweg sortiert: Hero → Leistungen → Ablauf → Baukasten → Briefing; Ideen & Blog und Team ans Ende. Menü in gleicher Reihenfolge.
 
 ## 2026-12-06

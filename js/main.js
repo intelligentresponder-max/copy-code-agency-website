@@ -176,6 +176,16 @@
       .finally(function () { btn.disabled = false; });
   });
 
+  // 🧩 Leistungs-Karten: Ziel und passende Bausteine vorwählen, dann zum Baukasten springen (Link-Ziel #baukasten)
+  document.querySelectorAll(".card-link").forEach(function (a) {
+    a.addEventListener("click", function () {
+      picked = new Set(a.getAttribute("data-mods").split(","));
+      store.set("modules", Array.from(picked));
+      var goal = $("f-goal"); if (goal) goal.value = a.getAttribute("data-goal");
+      renderModules(); update();
+    });
+  });
+
   $("lang-toggle").addEventListener("click", function () {
     lang = lang === "de" ? "en" : "de"; store.set("lang", lang); applyLang();
   });
