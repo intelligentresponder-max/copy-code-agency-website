@@ -2,6 +2,9 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
+## 2026-12-07
+- Startseite nach Verkaufsweg sortiert: Hero → Leistungen → Ablauf → Baukasten → Briefing; Ideen & Blog und Team ans Ende. Menü in gleicher Reihenfolge.
+
 ## 2026-12-06
 - Qualitäts-Check `tools/pruefen.py` mit automatischer Prüfung bei jedem Pull Request (GitHub Actions), PR-Vorlage, dieses Protokoll.
 - Ideenkatalog `ideen.html` mit 21 Geschäftsideen, Blog (`blog/`) mit Beiträgen zu Value-Bet-Tool und Preflight-Check, Einstieg „Ideen & Blog“ auf der Startseite.
