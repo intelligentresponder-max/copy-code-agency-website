@@ -33,5 +33,5 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 
 ## ⏳ Offen
 - `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen; bis dahin öffnet das Formular das E-Mail-Programm.
-- Impressum und Datenschutz: Platzhalter füllen, rechtlich prüfen lassen.
+- Datenschutz: Hoster, Formular-Dienst und Löschfrist ergänzen. Impressum (ausgefüllt 27.12.2026) und Datenschutz rechtlich prüfen lassen.
 - Grafiken aus `docs/BILD_PROMPTS.md` erzeugen (WebP, unter `assets/`), die Hero-SVG kann bleiben.
