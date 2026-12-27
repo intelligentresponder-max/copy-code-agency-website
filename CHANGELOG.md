@@ -2,6 +2,9 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
+## 2026-12-27
+- Impressum ausgefüllt, Verantwortlicher im Datenschutz eingetragen (Freigabe André). Im Datenschutz bleiben Hoster, Formular-Dienst und Löschfrist offen.
+
 ## 2026-12-07
 - Glossar `glossar.html` mit 30 Begriffen (DE/EN) in drei Gruppen; verlinkt auf der Startseite (Einstieg und Fußzeile), in den Menüs von Ideen und Blog, in der Sitemap.
 - Hero geschärft: Nutzen-Headline „Websites und Apps, die verkaufen.“, kürzerer Lead, CTA „Projekt zusammenstellen“, Vertrauenszeile (24 h, keine Tracker/EU, DE/EN).
