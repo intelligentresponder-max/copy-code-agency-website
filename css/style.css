@@ -193,3 +193,28 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 .gloss>div:target{border-color:var(--sage)}
 .gloss dt{font-weight:700;margin-bottom:.3rem}
 .gloss dd{margin:0;color:var(--muted)}
+
+/* 📨 Onboarding-Formular: Gruppen, Beispiele, Profile */
+.module .example,.profile .example{display:block;margin-top:.5rem;color:var(--text)}
+#tech .checks{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:.6rem 1rem}
+#tech .checks label{align-items:flex-start;padding:.4rem 0}
+#tech .checks input{flex:none;margin-top:.15rem}
+#tech .checks small{display:block;color:var(--muted);line-height:1.45}
+.profile h4{margin:0 0 .5rem;font-size:1.1rem}
+.profile p{margin:0 0 .6rem}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 .6rem}
+.tags li{border:1px solid var(--border);border-radius:6px;padding:.15rem .5rem;font:400 .8rem/1.5 var(--mono);color:var(--sage)}
+#briefing details.deep{margin:1rem 0 2rem}
+#briefing h3{margin-top:2rem}
+.sample{margin:0}
+.sample pre{margin:0;background:#050805;border:1px solid #23351a;border-radius:var(--r);padding:1rem;font:400 .82rem/1.6 var(--mono);color:#b9e39a;white-space:pre-wrap;overflow-wrap:anywhere}
+.sample figcaption{margin-top:.5rem;color:var(--muted)}
+.group{padding:1.2rem 1.2rem .4rem;margin-bottom:1.4rem;min-width:0}
+.group .small{margin:0 0 .4rem}
+.group legend{font-size:1rem}
+input[type=date]{width:100%;min-height:44px;padding:.7rem .8rem;background:var(--surface-2);border:1px solid #5a5a5a;border-radius:8px;color:var(--text);font:inherit;color-scheme:dark}
+.pdf-links{display:flex;flex-wrap:wrap;gap:.6rem}
+#brief-copy{margin-top:1rem}
+#f-consent{flex:none}
+.grid>*,.row>*{min-width:0}
+#tech fieldset{min-width:0}

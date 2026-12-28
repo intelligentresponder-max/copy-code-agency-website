@@ -2,8 +2,14 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
-## 2026-12-28
+## 2026-12-28 (Fachleute)
 - Neue Seite `fachleute.html` (DE/EN) zur Vermittlung erfahrener Fachleute, Status „in Vorbereitung“: `noindex`, nicht verlinkt, nicht in der Sitemap, ohne Kontaktknöpfe. Start erst nach der Firmengründung (Vorgabe André).
+
+## 2026-12-28 (Onboarding-Formular)
+- Formular in Gruppen: Ihre Angaben, Projekt, Geld und Termin (Preisvorstellung, Obergrenze pro Auftrag oder Zeitraum, Deadline), Entscheidung im Haus, persönliche Nachricht an die Entwicklung.
+- Zwei Entwickler-Profile ohne Namen, Alltagsbeispiel zu jedem Baustein und jeder Technik, vier Code-Beispiele für Neulinge.
+- Inhalte in `js/daten.js`; PDF-Formular neu, ausfüllbar, auf Deutsch und Englisch, ohne Namen.
+- Briefing lässt sich zusätzlich als Text kopieren, falls das E-Mail-Programm lange Texte kürzt.
 
 ## 2026-12-27
 - Impressum ausgefüllt, Verantwortlicher im Datenschutz eingetragen (Freigabe André). Im Datenschutz bleiben Hoster, Formular-Dienst und Löschfrist offen.

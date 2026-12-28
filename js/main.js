@@ -8,24 +8,10 @@
   var FORM_ENDPOINT = "";
   var MAIL_TO = "andre.schwarz1@t-online.de";
 
-  // Bausteine mit Aufwand in Personentagen [min, max]. Richtwerte, gleiche IDs wie vorlagen/angebot-baukasten.md.
-  var MODULES = [
-    { id: "C1", kind: "copy", min: 1, max: 2, de: ["Hero-Messaging und Positionierung", "Kernbotschaft, Headline, Markenposition"], en: ["Hero pitch and brand positioning", "Core message, headline, brand position"] },
-    { id: "C2", kind: "copy", min: 3, max: 5, de: ["Landingpage-Verkaufstext und Funnel", "Verkaufsseite mit hoher Conversion"], en: ["Sales copywriting and funnel", "High-conversion sales page"] },
-    { id: "C3", kind: "copy", min: 2, max: 4, de: ["E-Mail-Sequenzen und Pitch-Deck-Text", "E-Mail-Strecken, Investoren-Pitch"], en: ["Email sequences and investor pitch", "Email flows, pitch deck copy"] },
-    { id: "C4", kind: "copy", min: 1, max: 2, de: ["UI-Microcopy und UX-Content", "Texte in der App: Buttons, Hinweise, Onboarding"], en: ["In-app UX writing and microcopy", "Buttons, hints, onboarding"] },
-    { id: "D1", kind: "code", min: 5, max: 10, de: ["Fullstack-Architektur (Vanilla/Node)", "Saubere Web-App, Frontend und Backend"], en: ["Clean full-stack architecture", "Web app, frontend and backend (Vanilla/Node)"] },
-    { id: "D2", kind: "code", min: 3, max: 6, de: ["REST- und GraphQL-API-Backend", "Schnelle Schnittstellen für Apps und Partner"], en: ["High-performance API backend", "REST and GraphQL endpoints"] },
-    { id: "D3", kind: "code", min: 3, max: 5, de: ["Datenbank-Setup und User-Login", "PostgreSQL/Redis und Authentifizierung"], en: ["Database setup and user auth", "PostgreSQL/Redis and authentication"] },
-    { id: "D4", kind: "code", min: 2, max: 3, de: ["Cloud-Infrastruktur und CI/CD", "Docker, Hetzner/Vercel, automatische Tests"], en: ["Cloud infrastructure and CI/CD", "Docker, Hetzner/Vercel, automated tests"] }
-  ];
-
-  var TECH = [
-    { group: ["Programmiersprachen und Runtime", "Languages and runtime"], items: ["TypeScript / Node.js", "Python (FastAPI / Django / KI)", "Go", "Vanilla HTML5 / CSS / JS (Zero-Bloat)"] },
-    { group: ["Frontend und UI-Architektur", "Frontend and UI architecture"], items: ["Next.js / React", "Vue.js / Nuxt.js", "Tailwind CSS / CSS-Tokens", "Web Components / HTML5"] },
-    { group: ["Datenbank, Storage und Cache", "Database, storage and cache"], items: ["PostgreSQL", "Redis", "SQLite", "Supabase / Firebase"] },
-    { group: ["Infrastruktur, Deployment und Qualität", "Infrastructure, deployment and quality"], items: ["Docker", "Vercel / Netlify", "Hetzner / Bare Metal", "TDD (PyTest / Jest)", "WCAG 2.1 AA", "DSGVO (keine Tracker)"] }
-  ];
+  // Bausteine, Technik, Profile und Beispiele stehen in js/daten.js
+  var MODULES = window.CC.MODULES, TECH = window.CC.TECH, PROFILES = window.CC.PROFILES, SAMPLES = window.CC.SAMPLES;
+  var KNOWN = [];
+  TECH.forEach(function (g) { g.items.forEach(function (it) { KNOWN.push(it[0]); }); });
 
   var store = {
     get: function (k) { try { return JSON.parse(localStorage.getItem("ccagency." + k)); } catch (e) { return null; } },
@@ -34,7 +20,7 @@
 
   var lang = (new URLSearchParams(location.search).get("lang") || store.get("lang") || "de") === "en" ? "en" : "de";
   var picked = new Set(store.get("modules") || []);
-  var tech = new Set(store.get("tech") || []);
+  var tech = new Set((store.get("tech") || []).filter(function (t) { return KNOWN.indexOf(t) > -1; }));
   var $ = function (id) { return document.getElementById(id); };
   var L = function (de, en) { return lang === "en" ? en : de; };
 
@@ -50,7 +36,7 @@
     t.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch umschalten");
     document.title = L("Copy & Code Agency – Conversion Copy und Software nach Maß aus Frankfurt",
                        "Copy & Code Agency – Conversion copy and custom software from Frankfurt");
-    renderModules(); renderTech(); update();
+    renderModules(); renderTech(); renderProfiles(); renderSamples(); update();
   }
 
   // 🧱 Baukasten
@@ -65,7 +51,8 @@
         var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = m.id;
         var s = document.createElement("strong"); s.textContent = m[lang][0];
         var sm = document.createElement("small"); sm.textContent = m[lang][1];
-        b.append(tag, s, sm);
+        var ex = document.createElement("small"); ex.className = "example"; ex.textContent = L("Zum Beispiel: ", "For example: ") + m[lang][2];
+        b.append(tag, s, sm, ex);
         b.addEventListener("click", function () {
           picked.has(m.id) ? picked.delete(m.id) : picked.add(m.id);
           b.setAttribute("aria-pressed", picked.has(m.id) ? "true" : "false");
@@ -84,11 +71,35 @@
       var wrap = document.createElement("div"); wrap.className = "checks";
       g.items.forEach(function (it) {
         var lab = document.createElement("label");
-        var cb = document.createElement("input"); cb.type = "checkbox"; cb.value = it; cb.checked = tech.has(it);
-        cb.addEventListener("change", function () { cb.checked ? tech.add(it) : tech.delete(it); store.set("tech", Array.from(tech)); update(); });
-        lab.append(cb, document.createTextNode(it)); wrap.appendChild(lab);
+        var cb = document.createElement("input"); cb.type = "checkbox"; cb.value = it[0]; cb.checked = tech.has(it[0]);
+        cb.addEventListener("change", function () { cb.checked ? tech.add(it[0]) : tech.delete(it[0]); store.set("tech", Array.from(tech)); update(); });
+        var txt = document.createElement("span"), nm = document.createElement("strong"), ex = document.createElement("small");
+        nm.textContent = it[0]; ex.textContent = it[lang === "en" ? 2 : 1]; txt.append(nm, ex);
+        lab.append(cb, txt); wrap.appendChild(lab);
       });
       fs.appendChild(wrap); box.appendChild(fs);
+    });
+  }
+
+  // 🧑‍💻 Profile ohne Namen und Code-Beispiele für Neulinge
+  function node(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function renderProfiles() {
+    var box = $("profiles"); box.textContent = "";
+    PROFILES.forEach(function (p) {
+      var c = node("div", "card profile"), ic = node("div", "icon", p.icon); ic.setAttribute("aria-hidden", "true");
+      var ul = node("ul", "tags"); (lang === "en" && p.skillsEn || p.skills).forEach(function (k) { ul.appendChild(node("li", null, k)); });
+      c.append(ic, node("h4", null, p[lang][0]), node("p", null, p[lang][1]), node("p", null, p[lang][2]), ul,
+               node("p", "example", L("Was dabei entstehen kann: ", "What this can become: ") + p[lang][3]));
+      box.appendChild(c);
+    });
+  }
+  function renderSamples() {
+    var box = $("samples"); box.textContent = "";
+    SAMPLES.forEach(function (x) {
+      var f = node("figure", "sample"), pre = node("pre"); pre.tabIndex = 0; pre.appendChild(node("code", null, L(x.code, x.codeEn)));
+      pre.setAttribute("aria-label", L("Code-Beispiel ", "Code sample ") + x.lang);
+      var cap = node("figcaption"); cap.append(node("strong", null, x.lang + ": "), document.createTextNode(x[lang]));
+      f.append(pre, cap); box.appendChild(f);
     });
   }
 
@@ -131,12 +142,16 @@
   // 📨 Briefing senden
   function summary(data) {
     var e = estimate();
+    var money = data.maxinvest ? data.maxinvest + " (" + data.maxper + ")" : "-";
     return [
-      "Name: " + data.name, "E-Mail: " + data.email, "Telefon: " + (data.phone || "-"), "Firma: " + (data.company || "-"), "Rolle: " + data.role,
-      "Hauptziel: " + data.goal, "Kanal: " + data.channel, "Zeitrahmen: " + data.timeline, "Budget: " + data.budget,
-      "Bausteine: " + (data.modules.join(", ") || "-"), "Stack: " + (data.tech.join(", ") || "-"),
-      "Schätzung: " + (e.any ? range(e.days) + " Personentage, " + range(e.weeks) + " Wochen" : "-"),
-      "Sprache: " + data.lang, "", "Idee, Zielgruppe, Kernproblem:", data.message, "", "Technische Hinweise:", data.technical || "-"
+      "KONTAKT", "Name: " + data.name, "E-Mail: " + data.email, "Telefon: " + (data.phone || "-"), "Firma: " + (data.company || "-"),
+      "Rolle: " + data.role, "Kanal: " + data.channel, "Erreichbar: " + (data.reach || "-"), "Weitere Angaben: " + (data.personal || "-"),
+      "", "PROJEKT", "Hauptziel: " + data.goal, "Bausteine: " + (data.modules.join(", ") || "-"), "Stack: " + (data.tech.join(", ") || "-"),
+      "Schätzung: " + (e.any ? range(e.days) + " Personentage, " + range(e.weeks) + " Wochen" : "-"), "Idee, Zielgruppe, Kernproblem:", data.message,
+      "", "GELD UND TERMIN", "Preisvorstellung: " + (data.budget || "-"), "Maximale Investition: " + money,
+      "Zeitrahmen: " + (data.timeline || "-"), "Deadline: " + (data.deadline ? data.deadline + " (" + data.deadlinetype + ")" : "-"),
+      "", "ENTSCHEIDUNG IM HAUS", "Entscheidet: " + data.decider, "Funktion: " + (data.deciderrole || "-"), "Ablauf der Freigabe: " + (data.approval || "-"),
+      "", "NACHRICHT AN DIE ENTWICKLUNG", "Für: " + data.devprofile, data.devmessage || "-", "", "Technische Hinweise: " + (data.technical || "-"), "Sprache: " + data.lang
     ].join("\n");
   }
   function show(ok, text) {
@@ -148,7 +163,10 @@
     var f = ev.target, el = f.elements;
     var data = {
       name: el.name.value.trim(), email: el.email.value.trim(), phone: el.phone.value.trim(), company: el.company.value.trim(), role: el.role.value,
-      goal: el.goal.value, channel: el.channel.value, timeline: el.timeline.value, budget: el.budget.value,
+      goal: el.goal.value, channel: el.channel.value, timeline: el.timeline.value.trim(), budget: el.budget.value.trim(),
+      reach: el.reach.value.trim(), personal: el.personal.value.trim(), maxinvest: el.maxinvest.value.trim(), maxper: el.maxper.value,
+      deadline: el.deadline.value, deadlinetype: el.deadlinetype.value, decider: el.decider.value, deciderrole: el.deciderrole.value.trim(),
+      approval: el.approval.value.trim(), devprofile: el.devprofile.value, devmessage: el.devmessage.value.trim(),
       message: el.message.value.trim(), technical: el.technical.value.trim(), modules: Array.from(picked).sort(), tech: Array.from(tech), lang: lang
     };
     if (!data.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) || !data.message) {
@@ -162,7 +180,8 @@
       var subject = encodeURIComponent("Briefing: " + data.goal + " – " + (data.company || data.name));
       location.href = "mailto:" + MAIL_TO + "?subject=" + subject + "&body=" + encodeURIComponent(summary(data));
       btn.disabled = false;
-      return show(true, L("Ihr E-Mail-Programm öffnet sich mit dem fertigen Briefing. Bitte dort auf Senden tippen.", "Your email app opens with the brief filled in. Please press send there."));
+      $("brief-copy").hidden = false; $("brief-text").value = summary(data);
+      return show(true, L("Ihr E-Mail-Programm öffnet sich mit dem fertigen Briefing. Bitte dort auf Senden tippen. Öffnet sich nichts oder fehlt Text? Dann kopieren Sie das Briefing hier und senden es an " + MAIL_TO + ".", "Your email app opens with the brief filled in. Please press send there. Nothing opens or text is missing? Copy the brief here and send it to " + MAIL_TO + "."));
     }
     fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) {
@@ -174,6 +193,14 @@
         show(false, L("Senden hat nicht geklappt. Bitte schreiben Sie an " + MAIL_TO + ".", "Sending failed. Please write to " + MAIL_TO + "."));
       })
       .finally(function () { btn.disabled = false; });
+  });
+
+  // 📋 Briefing kopieren (falls das E-Mail-Programm lange Texte kürzt)
+  $("copy-btn").addEventListener("click", function () {
+    var t = $("brief-text"), done = function () { $("copy-note").textContent = L("Kopiert.", "Copied."); };
+    t.select();
+    if (navigator.clipboard) { navigator.clipboard.writeText(t.value).then(done, function () { $("copy-note").textContent = L("Bitte den markierten Text von Hand kopieren.", "Please copy the selected text by hand."); }); }
+    else if (document.execCommand("copy")) { done(); }
   });
 
   // 🧩 Leistungs-Karten: Ziel und passende Bausteine vorwählen, dann zum Baukasten springen (Link-Ziel #baukasten)
