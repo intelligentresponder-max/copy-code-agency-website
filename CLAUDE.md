@@ -10,6 +10,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `css/style.css` | Gestaltung, lokale Schriften über `@font-face` |
 | `js/main.js` | Sprache, Bausteine (`MODULES`), Stack (`TECH`), Rechner, Terminal, Formular (`FORM_ENDPOINT`) |
 | `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
+| `fachleute.html` | Vermittlung in Festanstellung: Weg für Firmen und für Fachkräfte; keine Lebensläufe anfordern, solange der Datenschutz-Text dafür fehlt |
 | `blog/` | Blog (Übersicht nach Themen, Beiträge als eigene HTML-Dateien mit `data-de`/`data-en`) |
 | `sitemap.xml`, `robots.txt` | Bei neuen Seiten die Sitemap ergänzen |
 | `tools/pruefen.py` | Qualitäts-Check (läuft auch in GitHub Actions): Regeln aus diesem Dokument, Links, Sitemap |

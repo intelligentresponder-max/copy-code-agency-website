@@ -2,6 +2,9 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
+## 2026-12-28
+- Neue Seite `fachleute.html` (DE/EN): Vermittlung erfahrener Fachleute in Festanstellung, ein Weg für Firmen, einer für Fachkräfte. Verlinkt auf der Startseite (Menü und Abschnitt) und in der Sitemap. Kontakt per E-Mail, ohne Lebenslauf, solange der Datenschutz-Text dafür fehlt.
+
 ## 2026-12-27
 - Impressum ausgefüllt, Verantwortlicher im Datenschutz eingetragen (Freigabe André). Im Datenschutz bleiben Hoster, Formular-Dienst und Löschfrist offen.
 
@@ -22,6 +25,7 @@ Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python
 - Vorlagen für Bestätigungs-E-Mails und Angebot (`vorlagen/`).
 
 ## Offen
+- Vermittlung: Abschnitt zu Bewerberdaten im Datenschutz ergänzen und prüfen lassen, erst danach Lebensläufe annehmen.
 - `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen.
 - Impressum und Datenschutz: Platzhalter füllen und rechtlich prüfen lassen.
 - Grafiken aus `docs/BILD_PROMPTS.md` erzeugen.
