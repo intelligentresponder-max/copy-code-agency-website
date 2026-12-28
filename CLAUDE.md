@@ -9,7 +9,8 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `index.html` | Startseite; jeder sichtbare Text hat `data-de` und `data-en` |
 | `css/style.css` | Gestaltung, lokale Schriften über `@font-face` |
 | `js/daten.js` | Inhalte: Bausteine (`MODULES`), Technik (`TECH`), Profile ohne Namen (`PROFILES`), Code-Beispiele (`SAMPLES`); jede Erklärung beantwortet „Was macht ein Programm damit zum Beispiel?“ |
-| `js/main.js` | Sprache, Rechner, Terminal, Formular (`FORM_ENDPOINT`) |
+| `js/main.js` | Startseite: Sprache, Baukasten, Rechner, Terminal |
+| `onboarding.html`, `js/onboarding.js` | Interaktives Onboarding in fünf Schritten, Hauptweg für Anfragen (`FORM_ENDPOINT`); speichert nur Sprache und Auswahl, nie persönliche Angaben |
 | `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
 | `blog/` | Blog (Übersicht nach Themen, Beiträge als eigene HTML-Dateien mit `data-de`/`data-en`) |
 | `sitemap.xml`, `robots.txt` | Bei neuen Seiten die Sitemap ergänzen |
@@ -18,7 +19,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `fonts/` | Inter und JetBrains Mono (SIL OFL, Lizenzen liegen dabei) |
 | `impressum.html`, `datenschutz.html` | Entwürfe mit markierten Platzhaltern |
 | `vorlagen/` | E-Mail-Texte und Angebotsvorlage; Baustein-IDs C1–C4, D1–D4 wie in `MODULES` und im PDF-Formular |
-| `assets/onboarding_form_copy_and_code.pdf`, `…_en.pdf` | Ausfüllbares Briefing-Formular (Deutsch, Englisch); Felder und Bausteine der Website folgen diesem Formular |
+| `assets/onboarding_form_copy_and_code.pdf`, `…_en.pdf` | Ausfüllbares Briefing-Formular (Deutsch, Englisch); Alternative zu `onboarding.html`; Felder in beiden gleich halten |
 | `docs/BILD_PROMPTS.md` | Bild-Prompts mit Alt-Texten für spätere Grafiken |
 
 ## 📏 Regeln

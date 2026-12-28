@@ -218,3 +218,43 @@ input[type=date]{width:100%;min-height:44px;padding:.7rem .8rem;background:var(-
 #f-consent{flex:none}
 .grid>*,.row>*{min-width:0}
 #tech fieldset{min-width:0}
+
+/* 🧭 Interaktives Onboarding */
+.onb{max-width:900px}
+.page-head.onb{max-width:none;padding-bottom:1rem}
+.page-head.onb .wrap{max-width:900px}
+.page-head.onb h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+.step{border:0;padding:1rem 0 4rem}
+.step[hidden]{display:none}
+.step h2:focus{outline:none}
+.step .card ul:not(.tags){padding-left:1.1rem;margin:0;color:var(--muted)}
+.step .card ul:not(.tags) li{margin:.35rem 0}
+.step>h3{margin-top:2.2rem}
+.step-nav{display:flex;justify-content:space-between;gap:.8rem;margin:1.8rem 0 1rem}
+.step-nav .btn-primary{margin-left:auto}
+.progress ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:1rem 0 .6rem;padding:0}
+.progress button{width:100%;min-height:48px;background:none;border:0;border-top:4px solid var(--border);color:var(--muted);font:400 .85rem/1.3 var(--sans);text-align:left;padding:.5rem .1rem;cursor:pointer}
+.progress button b{margin-right:.35rem}
+.progress .done button{border-color:var(--sage);color:var(--text)}
+.progress button[aria-current]{border-color:var(--amber);color:var(--text);font-weight:700}
+.progress p{color:var(--muted);margin:0;font-size:.95rem}
+.field-err{color:#ffb59c;margin:.35rem 0 0;font-size:.95rem}
+[aria-invalid=true]{border-color:var(--ember)!important}
+.live{position:sticky;bottom:.6rem;z-index:5;margin-top:1rem;background:var(--surface-2);border:1px solid var(--sage);border-radius:var(--r);padding:.7rem 1rem}
+.live .small{display:block}
+.demo h4{margin:0 0 .4rem;font-size:1.1rem}
+.demo-ctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.demo-ctl input{width:100%;min-height:44px;padding:.6rem .8rem;background:var(--surface-2);border:1px solid #5a5a5a;border-radius:8px;color:var(--text);font:inherit}
+.demo output{display:block;background:#18210f;border-radius:8px;padding:.6rem .8rem;min-height:2.8rem}
+.demo summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sage)}
+.demo pre{margin:0;background:#050805;border:1px solid #23351a;border-radius:var(--r);padding:.8rem;font:400 .82rem/1.6 var(--mono);color:#b9e39a;white-space:pre-wrap;overflow-wrap:anywhere}
+.review{margin:0 0 1.5rem;border:1px solid var(--border);border-radius:var(--r)}
+.review>div{display:grid;grid-template-columns:8rem 1fr auto;gap:.6rem 1rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--border)}
+.review>div:last-child{border-bottom:0}
+.review dt{font-weight:700}
+.review dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:560px){.review>div{grid-template-columns:1fr auto}.review dd{grid-column:1/-1;grid-row:2}.progress button{text-align:center;font-size:1rem}.progress button b{margin:0}.progress button span{display:none}}
+.progress{scroll-margin-top:8rem}
+.module strong{padding-right:1.4rem}
+#profiles{margin-bottom:1.6rem}
+#demos{margin-bottom:1.4rem}

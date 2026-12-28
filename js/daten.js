@@ -86,3 +86,14 @@ window.CC = {
       de: "Das Programm zählt die Stunden der Woche zusammen. Sind es mehr als 40, meldet es die Überstunden.", en: "The program adds up the week’s hours. If there are more than 40, it reports the overtime." }
   ]
 };
+
+// Schätzung: Copy und Code laufen parallel, plus 1 Woche Briefing und Konzept. picked = Set mit Baustein-IDs
+window.CC.estimate = function (picked) {
+  var c = [0, 0], d = [0, 0];
+  window.CC.MODULES.forEach(function (m) {
+    if (!picked.has(m.id)) return;
+    var t = m.kind === "copy" ? c : d; t[0] += m.min; t[1] += m.max;
+  });
+  return { any: picked.size > 0, days: [c[0] + d[0], c[1] + d[1]],
+           weeks: [Math.ceil(Math.max(c[0], d[0]) / 5) + 1, Math.ceil(Math.max(c[1], d[1]) / 5) + 1] };
+};

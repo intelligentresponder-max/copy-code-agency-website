@@ -2,6 +2,10 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
+## 2026-12-28 (Interaktives Onboarding)
+- Neue Seite `onboarding.html` (DE/EN): fünf Schritte mit Fortschritt, Prüfung je Schritt, laufender Schätzung, vier Programmen zum Ausprobieren und Überblick vor dem Absenden. Das lange Formular auf der Startseite entfällt, die PDFs bleiben als Alternative.
+- Formular-Logik jetzt in `js/onboarding.js`, gemeinsame Schätzung in `js/daten.js`.
+
 ## 2026-12-28 (Onboarding-Formular)
 - Formular in Gruppen: Ihre Angaben, Projekt, Geld und Termin (Preisvorstellung, Obergrenze pro Auftrag oder Zeitraum, Deadline), Entscheidung im Haus, persönliche Nachricht an die Entwicklung.
 - Zwei Entwickler-Profile ohne Namen, Alltagsbeispiel zu jedem Baustein und jeder Technik, vier Code-Beispiele für Neulinge.

@@ -104,8 +104,8 @@ if not os.path.exists("assets/onboarding_form_copy_and_code.pdf"): err("assets: 
 for f in ("impressum.html", "datenschutz.html"):
     n = open(f, encoding="utf-8").read().count('class="placeholder"')
     if n: hinweise.append(f"{f}: {n} Platzhalter offen (vor Livegang füllen)")
-if 'FORM_ENDPOINT = ""' in open("js/main.js", encoding="utf-8").read():
-    hinweise.append("js/main.js: FORM_ENDPOINT leer (Formular öffnet das E-Mail-Programm)")
+if 'FORM_ENDPOINT = ""' in open("js/onboarding.js", encoding="utf-8").read():
+    hinweise.append("js/onboarding.js: FORM_ENDPOINT leer (Formular öffnet das E-Mail-Programm)")
 
 print(f"Geprüft: {len(htmls)} Seiten, {len(glob.glob('js/*.js'))} Skripte, {len(glob.glob('css/*.css'))} Stylesheet(s)")
 for h in hinweise: print("Hinweis:", h)
