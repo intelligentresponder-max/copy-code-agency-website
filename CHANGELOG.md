@@ -2,6 +2,9 @@
 
 Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python3 tools/pruefen.py` ausführen.
 
+## 2026-12-28 (Fachleute)
+- Neue Seite `fachleute.html` (DE/EN) zur Vermittlung erfahrener Fachleute, Status „in Vorbereitung“: `noindex`, nicht verlinkt, nicht in der Sitemap, ohne Kontaktknöpfe. Start erst nach der Firmengründung (Vorgabe André).
+
 ## 2026-12-28 (Interaktives Onboarding)
 - Neue Seite `onboarding.html` (DE/EN): fünf Schritte mit Fortschritt, Prüfung je Schritt, laufender Schätzung, vier Programmen zum Ausprobieren und Überblick vor dem Absenden. Das lange Formular auf der Startseite entfällt, die PDFs bleiben als Alternative.
 - Schritt 2: zu jedem Hauptziel ein Beispieltext (Doppelklick oder Knopf, mit Rückgängig) und fünf Zusatzaufgaben, die Bausteine und Schätzung erweitern. Inhalte in `GOALS` in `js/daten.js`.
@@ -33,6 +36,7 @@ Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python
 - Vorlagen für Bestätigungs-E-Mails und Angebot (`vorlagen/`).
 
 ## Offen
+- Vermittlung freischalten: erst nach der Firmengründung und rechtlicher Prüfung. Dann Hinweis entfernen, Kontakt und Datenschutz-Abschnitt für Bewerberdaten ergänzen, auf der Startseite und in der Sitemap verlinken.
 - `FORM_ENDPOINT`: Formular-Dienst mit EU-Hosting wählen.
 - Impressum und Datenschutz: Platzhalter füllen und rechtlich prüfen lassen.
 - Grafiken aus `docs/BILD_PROMPTS.md` erzeugen.

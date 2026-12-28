@@ -12,6 +12,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | `js/main.js` | Startseite: Sprache, Baukasten, Rechner, Terminal |
 | `onboarding.html`, `js/onboarding.js` | Interaktives Onboarding in fünf Schritten, Hauptweg für Anfragen (`FORM_ENDPOINT`); speichert nur Sprache und Auswahl, nie persönliche Angaben |
 | `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
+| `fachleute.html` | Vermittlung, „in Vorbereitung“: nicht verlinken und keine Bewerbungen annehmen, bis André die Firmengründung bestätigt |
 | `blog/` | Blog (Übersicht nach Themen, Beiträge als eigene HTML-Dateien mit `data-de`/`data-en`) |
 | `sitemap.xml`, `robots.txt` | Bei neuen Seiten die Sitemap ergänzen |
 | `tools/pruefen.py` | Qualitäts-Check (läuft auch in GitHub Actions): Regeln aus diesem Dokument, Links, Sitemap |
