@@ -31,7 +31,7 @@
         var b = node("button", "module"); b.type = "button"; b.setAttribute("aria-pressed", String(picked.has(m.id)));
         b.append(node("strong", null, m[lang][0]), node("small", null, m[lang][1]), node("small", "example", L("Zum Beispiel: ", "For example: ") + m[lang][2]));
         b.addEventListener("click", function () {
-          if (picked.has(m.id)) { picked.delete(m.id); } else { picked.add(m.id); }
+          auto.delete(m.id); if (picked.has(m.id)) { picked.delete(m.id); } else { picked.add(m.id); }
           b.setAttribute("aria-pressed", String(picked.has(m.id))); store.set("modules", Array.from(picked)); live();
         });
         box.appendChild(b);
@@ -40,9 +40,59 @@
   }
   function live() {
     var e = CC.estimate(picked);
-    $("live-est").textContent = e.any ? picked.size + L(" gewählt · ", " chosen · ") + range(e.days) + L(" Personentage · ", " person-days · ") + range(e.weeks) + L(" Wochen", " weeks")
-                                      : L("Noch nichts gewählt.", "Nothing chosen yet.");
+    $("live-est").textContent = $("scope-est").textContent = e.any ? picked.size + L(" Bausteine · ", " blocks · ") + range(e.days) + L(" Personentage · ", " person-days · ") + range(e.weeks) + L(" Wochen", " weeks")
+                                      : L("Noch keine Bausteine gewählt.", "No blocks chosen yet.");
   }
+
+  // 📝 Beispieltext je Hauptziel und Zusatzaufgaben
+  var auto = new Set(), used = {}, scope = {}, before = null; // auto = Bausteine, die Beispiel oder Aufgaben mitgewählt haben
+  function goalKey() { return form.elements.goal.value; }
+  function tasks() { var k = goalKey(); return CC.GOALS[k].tasks.filter(function (x) { return scope[k] && scope[k].has(x.id); }); }
+  function isExample(v) { return Object.keys(CC.GOALS).some(function (k) { return CC.GOALS[k].de === v || CC.GOALS[k].en === v; }); }
+  function syncModules() {
+    auto.forEach(function (id) { picked.delete(id); }); auto = new Set();
+    var need = tasks().map(function (x) { return x.mod; }); if (used[goalKey()]) need = need.concat(CC.GOALS[goalKey()].mods);
+    need.forEach(function (id) { if (!picked.has(id)) { picked.add(id); auto.add(id); } });
+    store.set("modules", Array.from(picked)); renderModules(); live();
+  }
+  function renderGoal() {
+    var k = goalKey(), g = CC.GOALS[k], box = $("scope"); box.textContent = "";
+    $("ex-title").textContent = L("Beispieltext: ", "Example text: ") + label("goal"); $("ex-text").textContent = g[lang];
+    g.tasks.forEach(function (x) {
+      var on = scope[k] && scope[k].has(x.id), b = node("button", "module"); b.type = "button"; b.setAttribute("aria-pressed", String(!!on));
+      b.append(node("strong", null, x[lang][0]), node("small", null, x[lang][1]));
+      b.addEventListener("click", function () {
+        scope[k] = scope[k] || new Set(); if (scope[k].has(x.id)) { scope[k].delete(x.id); } else { scope[k].add(x.id); }
+        b.setAttribute("aria-pressed", String(scope[k].has(x.id))); syncModules();
+      });
+      box.appendChild(b);
+    });
+  }
+  function useExample() {
+    var f = form.elements.message, own = f.value.trim(), text = CC.GOALS[goalKey()][lang];
+    if (own.indexOf(text) > -1) { $("ex-note").textContent = L("Dieses Beispiel steht schon im Feld.", "This example is already in the field."); return; }
+    before = { text: f.value, goal: goalKey(), used: !!used[goalKey()] };
+    f.value = own && !isExample(own) ? own + "\n\n" + text : text; // eigener Text bleibt immer erhalten
+    used[goalKey()] = true; syncModules(); if (f.getAttribute("aria-invalid")) check(2);
+    $("ex-undo").hidden = false;
+    $("ex-note").textContent = L("Übernommen. Bitte an Ihr Projekt anpassen. Passende Bausteine sind vorgewählt.", "Copied. Please adapt it to your project. Matching blocks are preselected.");
+  }
+  function undoExample() {
+    if (!before) return;
+    form.elements.message.value = before.text; used[before.goal] = before.used; before = null; syncModules();
+    $("ex-undo").hidden = true; $("ex-note").textContent = L("Rückgängig gemacht.", "Undone."); $("ex-use").focus();
+  }
+  (function () { // Doppelklick mit Maus, Doppeltipp am Handy
+    var last = 0;
+    $("ex-text").addEventListener("click", function (ev) {
+      if (ev.timeStamp - last < 450) { last = 0; window.getSelection().removeAllRanges(); useExample(); } else { last = ev.timeStamp; }
+    });
+  })();
+  $("ex-use").addEventListener("click", useExample);
+  $("ex-undo").addEventListener("click", undoExample);
+  form.elements.message.addEventListener("input", function () { before = null; $("ex-undo").hidden = true; });
+  form.elements.goal.addEventListener("change", function () { store.set("goal", goalKey()); $("ex-note").textContent = ""; before = null; $("ex-undo").hidden = true; renderGoal(); syncModules(); });
+
   function renderTech() {
     var box = $("tech"); box.textContent = "";
     CC.TECH.forEach(function (g) {
@@ -157,7 +207,8 @@
   function renderReview() {
     var e = CC.estimate(picked), dl = $("review"); dl.textContent = "";
     [[1, L("Kontakt", "Contact"), [val("name"), val("email"), val("company"), val("phone")]],
-     [2, L("Projekt", "Project"), [label("goal"), val("message")]],
+     [2, L("Projekt", "Project"), [label("goal"), isExample(val("message")) && L("⚠️ Der Beispieltext ist noch unverändert.", "⚠️ The example text is still unchanged."), val("message")]],
+     [2, L("Zusatzaufgaben", "Extra tasks"), tasks().map(function (x) { return x[lang][0]; })],
      [3, L("Rahmen", "Conditions"), [val("budget"), val("maxinvest") && L("höchstens ", "at most ") + val("maxinvest") + " " + label("maxper"), val("timeline"), val("deadline") && L("bis ", "by ") + val("deadline"), label("decider")]],
      [4, L("Leistungen", "Services"), names().concat(Array.from(tech))],
      [4, L("Schätzung", "Estimate"), [e.any && range(e.days) + L(" Personentage, ", " person-days, ") + range(e.weeks) + L(" Wochen", " weeks")]]
@@ -168,7 +219,7 @@
     });
   }
   function collect() {
-    var d = { lang: lang, modules: Array.from(picked).sort(), tech: Array.from(tech) };
+    var d = { lang: lang, modules: Array.from(picked).sort(), tech: Array.from(tech), tasks: tasks().map(function (x) { return x.de[0]; }) };
     ["name", "email", "company", "phone", "role", "channel", "reach", "personal", "goal", "message", "budget", "timeline", "maxinvest", "maxper", "deadline", "deadlinetype",
      "decider", "deciderrole", "approval", "devprofile", "devmessage", "technical"].forEach(function (n) { d[n] = val(n); });
     return d;
@@ -177,7 +228,8 @@
     var e = CC.estimate(picked), o = function (v) { return v || "-"; };
     return ["KONTAKT", "Name: " + d.name, "E-Mail: " + d.email, "Telefon: " + o(d.phone), "Firma: " + o(d.company), "Rolle: " + d.role, "Kanal: " + d.channel,
       "Erreichbar: " + o(d.reach), "Weitere Angaben: " + o(d.personal),
-      "", "PROJEKT", "Hauptziel: " + d.goal, "Idee, Zielgruppe, Kernproblem:", d.message,
+      "", "PROJEKT", "Hauptziel: " + d.goal, "Idee, Zielgruppe, Kernproblem:" + (isExample(d.message) ? " (Beispieltext, unverändert)" : ""), d.message,
+      "Zusatzaufgaben: " + o(d.tasks.join(", ")),
       "", "GELD UND TERMIN", "Preisvorstellung: " + o(d.budget), "Maximale Investition: " + (d.maxinvest ? d.maxinvest + " (" + d.maxper + ")" : "-"),
       "Zeitrahmen: " + o(d.timeline), "Deadline: " + (d.deadline ? d.deadline + " (" + d.deadlinetype + ")" : "-"),
       "", "ENTSCHEIDUNG IM HAUS", "Entscheidet: " + d.decider, "Funktion: " + o(d.deciderrole), "Ablauf der Freigabe: " + o(d.approval),
@@ -218,7 +270,9 @@
     document.title = document.querySelector("title").getAttribute("data-" + lang + "-title");
     var t = $("lang-toggle"); t.textContent = lang === "de" ? "EN" : "DE"; t.lang = lang === "de" ? "en" : "de";
     t.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch umschalten");
-    renderModules(); live(); renderTech(); renderProfiles(); renderDemos(); renderProgress(); if (current === LAST) renderReview();
+    var m = form.elements.message, old = m.value.trim();
+    Object.keys(CC.GOALS).forEach(function (k) { if (CC.GOALS[k].de === old || CC.GOALS[k].en === old) m.value = CC.GOALS[k][lang]; });
+    renderGoal(); renderModules(); live(); renderTech(); renderProfiles(); renderDemos(); renderProgress(); if (current === LAST) renderReview();
   }
   $("lang-toggle").addEventListener("click", function () { lang = lang === "de" ? "en" : "de"; store.set("lang", lang); applyLang(); });
 

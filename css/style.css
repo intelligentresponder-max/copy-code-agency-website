@@ -258,3 +258,12 @@ input[type=date]{width:100%;min-height:44px;padding:.7rem .8rem;background:var(-
 .module strong{padding-right:1.4rem}
 #profiles{margin-bottom:1.6rem}
 #demos{margin-bottom:1.4rem}
+
+/* 📝 Beispieltexte und Zusatzaufgaben */
+.example-box{border:1px dashed var(--amber);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:1.2rem}
+.example-box h3{margin:0 0 .3rem}
+.example-text{background:var(--surface-2);border-radius:8px;padding:.9rem 1rem;margin:.4rem 0 .8rem;cursor:pointer;touch-action:manipulation}
+.example-text:hover{outline:1px solid var(--amber)}
+.ex-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.example-box #ex-note{margin:.5rem 0 0;color:var(--text);min-height:1.4em}
+.group>.live{margin-bottom:1rem}

@@ -90,7 +90,21 @@
             <option value="Prozess" data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</option>
             <option value="Überarbeiten" data-de="Bestehenden Code oder Copy überarbeiten" data-en="Refactor existing app or copy">Bestehenden Code oder Copy überarbeiten</option>
           </select></div>
+        <div class="example-box" id="example-box">
+          <h3><span aria-hidden="true">📝</span> <span id="ex-title"></span></h3>
+          <p class="small" id="ex-hint" data-de="Doppelklick oder Doppeltipp auf den Text übernimmt ihn in Ihr Feld. Danach passen Sie ihn an." data-en="Double-click or double-tap the text to copy it into your field. Then adapt it.">Doppelklick oder Doppeltipp auf den Text übernimmt ihn in Ihr Feld. Danach passen Sie ihn an.</p>
+          <p class="example-text" id="ex-text"></p>
+          <div class="ex-actions">
+            <button type="button" class="btn" id="ex-use" aria-describedby="ex-text"><span data-de="Beispiel übernehmen" data-en="Use this example">Beispiel übernehmen</span></button>
+            <button type="button" class="btn" id="ex-undo" hidden><span data-de="Rückgängig" data-en="Undo">Rückgängig</span></button>
+          </div>
+          <p class="small" id="ex-note" role="status"></p>
+        </div>
         <div class="field"><label class="f" for="f-msg" data-de="Idee, Zielgruppe und Kernproblem *" data-en="Idea, audience and core problem *">Idee, Zielgruppe und Kernproblem *</label><p class="small" id="f-msg-h" data-de="Hilfreich ist ein Satz wie: „Das Programm soll …, damit …“" data-en="A sentence like this helps: “The program should … so that …”">Hilfreich ist ein Satz wie: „Das Programm soll …, damit …“</p><textarea id="f-msg" name="message" required aria-describedby="f-msg-h" data-err="f-msg-e"></textarea><p class="field-err" id="f-msg-e" hidden data-de="Bitte kurz beschreiben, welches Problem das Projekt lösen soll." data-en="Please describe briefly which problem the project should solve.">Bitte kurz beschreiben, welches Problem das Projekt lösen soll.</p></div>
+      <h3><span aria-hidden="true">➕</span> <span data-de="Aufgaben erweitern" data-en="Extend the scope">Aufgaben erweitern</span></h3>
+        <p class="small" data-de="Tippen Sie an, was zusätzlich dazugehören soll. Passende Bausteine wählen wir automatisch mit aus." data-en="Tap what else should be included. We select the matching blocks automatically.">Tippen Sie an, was zusätzlich dazugehören soll. Passende Bausteine wählen wir automatisch mit aus.</p>
+        <div class="modules" id="scope"></div>
+        <div class="live" aria-live="polite"><strong id="scope-est"></strong> <span class="small" data-de="Grobe Schätzung, kein Angebot." data-en="Rough estimate, not a quote.">Grobe Schätzung, kein Angebot.</span></div>
       </fieldset>
       <div class="step-nav"><button type="button" class="btn" data-go="-1"><span data-de="← Zurück" data-en="← Back">← Zurück</span></button><button type="button" class="btn btn-primary" data-go="1"><span data-de="Weiter →" data-en="Next →">Weiter →</span></button></div>
     </section>

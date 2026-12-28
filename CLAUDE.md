@@ -8,7 +8,7 @@ Zweisprachige (DE/EN) Agentur-Website im Zero-Bloat-Stil: Baukasten aus Copy- un
 | --- | --- |
 | `index.html` | Startseite; jeder sichtbare Text hat `data-de` und `data-en` |
 | `css/style.css` | Gestaltung, lokale Schriften über `@font-face` |
-| `js/daten.js` | Inhalte: Bausteine (`MODULES`), Technik (`TECH`), Profile ohne Namen (`PROFILES`), Code-Beispiele (`SAMPLES`); jede Erklärung beantwortet „Was macht ein Programm damit zum Beispiel?“ |
+| `js/daten.js` | Inhalte: Bausteine (`MODULES`), Technik (`TECH`), Profile ohne Namen (`PROFILES`), Code-Beispiele (`SAMPLES`), Beispieltexte und Zusatzaufgaben je Hauptziel (`GOALS`, Schlüssel = Werte der Auswahlliste); jede Erklärung beantwortet „Was macht ein Programm damit zum Beispiel?“ |
 | `js/main.js` | Startseite: Sprache, Baukasten, Rechner, Terminal |
 | `onboarding.html`, `js/onboarding.js` | Interaktives Onboarding in fünf Schritten, Hauptweg für Anfragen (`FORM_ENDPOINT`); speichert nur Sprache und Auswahl, nie persönliche Angaben |
 | `ideen.html`, `js/ideen.js` | Ideenkatalog mit 21 Geschäftsideen; Daten in `js/ideen.js` (DE/EN, keine Preise), gerendert von `js/pages.js` |
