@@ -124,7 +124,8 @@
 
     <div class="builder-part">
       <details class="deep" id="deep">
-        <summary><span aria-hidden="true">🧑‍💻</span>&nbsp;<span data-de="Technischer Deep-Dive für CTOs und Dev-Leads (optional)" data-en="Technical deep dive for CTOs and dev leads (optional)">Technischer Deep-Dive für CTOs und Dev-Leads (optional)</span></summary>
+        <summary><span aria-hidden="true">🧑‍💻</span>&nbsp;<span data-de="Technik auswählen, mit Beispielen für Neulinge (freiwillig)" data-en="Choose the tech, with examples for newcomers (optional)">Technik auswählen, mit Beispielen für Neulinge (freiwillig)</span></summary>
+        <p class="small" data-de="Hinter jedem Namen steht, was ein Programm damit zum Beispiel macht. Sie müssen nichts auswählen, wir schlagen sonst etwas vor." data-en="Next to each name you see what a program does with it, for example. You need not choose anything; otherwise we make a suggestion.">Hinter jedem Namen steht, was ein Programm damit zum Beispiel macht. Sie müssen nichts auswählen, wir schlagen sonst etwas vor.</p>
         <div id="tech"></div>
         <div class="field"><label class="f" for="f-tech" data-de="Schnittstellen, vorhandene Repositories und Architektur-Vorgaben" data-en="APIs, existing repositories and architecture notes">Schnittstellen, vorhandene Repositories und Architektur-Vorgaben</label><textarea id="f-tech" name="technical" form="brief-form"></textarea></div>
       </details>
@@ -152,28 +153,32 @@
     <p class="eyebrow" data-de="Briefing" data-en="Brief">Briefing</p>
     <h2 data-de="Senden Sie uns Ihr Projekt" data-en="Send us your project">Senden Sie uns Ihr Projekt</h2>
     <p class="lead" data-de="Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen." data-en="Your configurator selection is attached automatically. Please don't enter passwords or credentials.">Ihre Baukasten-Auswahl wird automatisch mitgeschickt. Bitte keine Passwörter oder Zugangsdaten eintragen.</p>
-    <p><a class="btn" href="assets/onboarding_form_copy_and_code.pdf" download><span aria-hidden="true">📄</span>&nbsp;<span data-de="Formular als PDF (DE/EN, zum Ausdrucken)" data-en="Form as PDF (DE/EN, printable)">Formular als PDF (DE/EN, zum Ausdrucken)</span></a></p>
+    <p class="pdf-links"><a class="btn" href="assets/onboarding_form_copy_and_code.pdf" download><span aria-hidden="true">📄</span>&nbsp;<span data-de="Formular als PDF (Deutsch)" data-en="Form as PDF (German)">Formular als PDF (Deutsch)</span></a> <a class="btn" href="assets/onboarding_form_copy_and_code_en.pdf" download><span aria-hidden="true">📄</span>&nbsp;<span data-de="Formular als PDF (Englisch)" data-en="Form as PDF (English)">Formular als PDF (Englisch)</span></a></p>
+    <h3><span aria-hidden="true">🧑‍💻</span> <span data-de="Wer programmiert für Sie?" data-en="Who writes your code?">Wer programmiert für Sie?</span></h3>
+    <p class="small" data-de="Zwei Profile aus unserem Team, ohne Namen. Wer Ihr Projekt übernimmt, steht im Angebot." data-en="Two profiles from our team, without names. The proposal states who takes on your project.">Zwei Profile aus unserem Team, ohne Namen. Wer Ihr Projekt übernimmt, steht im Angebot.</p>
+    <div class="grid grid-2" id="profiles"></div>
+    <details class="deep"><summary><span aria-hidden="true">🐣</span>&nbsp;<span data-de="Neu hier? So sieht Code aus, und das macht ein Programm damit" data-en="New to this? What code looks like and what a program does with it">Neu hier? So sieht Code aus, und das macht ein Programm damit</span></summary>
+      <div class="grid grid-2" id="samples"></div>
+    </details>
     <form id="brief-form" novalidate>
-      <div class="row">
-        <div class="field"><label class="f" for="f-name" data-de="Name *" data-en="Name *">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label class="f" for="f-email" data-de="E-Mail *" data-en="Email *">E-Mail *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-      </div>
-      <div class="row">
-        <div class="field"><label class="f" for="f-company" data-de="Firma" data-en="Company">Firma</label><input type="text" id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label class="f" for="f-phone" data-de="Telefon" data-en="Phone">Telefon</label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label class="f" for="f-role" data-de="Rolle im Projekt" data-en="Role">Rolle im Projekt</label>
-          <select id="f-role" name="role">
+      <fieldset class="group"><legend><span aria-hidden="true">👤</span> <span data-de="Ihre Angaben" data-en="Your details">Ihre Angaben</span></legend>
+        <div class="row"><div class="field"><label class="f" for="f-name" data-de="Name *" data-en="Name *">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div><div class="field"><label class="f" for="f-email" data-de="E-Mail *" data-en="Email *">E-Mail *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div></div>
+        <div class="row"><div class="field"><label class="f" for="f-company" data-de="Firma" data-en="Company">Firma</label><input type="text" id="f-company" name="company" autocomplete="organization"></div><div class="field"><label class="f" for="f-phone" data-de="Telefon" data-en="Phone">Telefon</label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div></div>
+        <div class="row"><div class="field"><label class="f" for="f-role" data-de="Rolle im Projekt" data-en="Role">Rolle im Projekt</label><select id="f-role" name="role">
             <option value="Gründer" data-de="Gründer/in" data-en="Founder">Gründer/in</option>
             <option value="PM" data-de="Projektmanagement" data-en="Project manager">Projektmanagement</option>
             <option value="CTO" data-de="CTO / Tech-Lead" data-en="CTO / tech lead">CTO / Tech-Lead</option>
             <option value="Andere" data-de="Andere" data-en="Other">Andere</option>
-          </select></div>
-      </div>
-      <div class="row">
-        <div class="field"><label class="f" for="f-goal" data-de="Hauptziel" data-en="Main goal">Hauptziel</label>
-          <select id="f-goal" name="goal">
+          </select></div><div class="field"><label class="f" for="f-channel" data-de="Bevorzugter Kanal" data-en="Preferred channel">Bevorzugter Kanal</label><select id="f-channel" name="channel">
+            <option value="E-Mail" data-de="E-Mail" data-en="Email">E-Mail</option>
+                        <option value="Anruf" data-de="Anruf" data-en="Call">Anruf</option>
+            <option value="Slack" data-de="Slack" data-en="Slack">Slack</option>
+          </select></div></div>
+        <div class="field"><label class="f" for="f-reach" data-de="Wann sind Sie gut erreichbar?" data-en="When are you easy to reach?">Wann sind Sie gut erreichbar?</label><input type="text" id="f-reach" name="reach" data-de-ph="z. B. werktags ab 16 Uhr" data-en-ph="e.g. weekdays after 4 pm" placeholder="z. B. werktags ab 16 Uhr"></div>
+        <div class="field"><label class="f" for="f-personal" data-de="Weitere Angaben zu Ihnen (freiwillig)" data-en="Anything else about you (optional)">Weitere Angaben zu Ihnen (freiwillig)</label><p class="small" id="f-personal-h" data-de="Zum Beispiel Ihr Vorwissen oder was Ihnen bei der Zusammenarbeit hilft. Bitte keine Ausweis-, Bank- oder Gesundheitsdaten." data-en="For example your prior knowledge or what helps you when working together. Please no ID, bank or health data.">Zum Beispiel Ihr Vorwissen oder was Ihnen bei der Zusammenarbeit hilft. Bitte keine Ausweis-, Bank- oder Gesundheitsdaten.</p><textarea id="f-personal" name="personal" aria-describedby="f-personal-h"></textarea></div>
+      </fieldset>
+      <fieldset class="group"><legend><span aria-hidden="true">🎯</span> <span data-de="Ihr Projekt" data-en="Your project">Ihr Projekt</span></legend>
+        <div class="field"><label class="f" for="f-goal" data-de="Hauptziel" data-en="Main goal">Hauptziel</label><select id="f-goal" name="goal">
             <option value="MVP" data-de="MVP in 4 Wochen" data-en="MVP in 4 weeks">MVP in 4 Wochen</option>
             <option value="Landingpage" data-de="Conversion-Landingpage" data-en="Conversion landing page">Conversion-Landingpage</option>
             <option value="KI" data-de="KI-Integration und Automation" data-en="AI integration and automation">KI-Integration und Automation</option>
@@ -181,23 +186,29 @@
             <option value="Prozess" data-de="Prozess-Digitalisierung" data-en="Process digitisation">Prozess-Digitalisierung</option>
             <option value="Überarbeiten" data-de="Bestehenden Code oder Copy überarbeiten" data-en="Refactor existing app or copy">Bestehenden Code oder Copy überarbeiten</option>
           </select></div>
-        <div class="field"><label class="f" for="f-channel" data-de="Bevorzugter Kanal" data-en="Preferred channel">Bevorzugter Kanal</label>
-          <select id="f-channel" name="channel">
-            <option value="E-Mail" data-de="E-Mail" data-en="Email">E-Mail</option>
-                        <option value="Anruf" data-de="Anruf" data-en="Call">Anruf</option>
-            <option value="Slack" data-de="Slack" data-en="Slack">Slack</option>
-          </select></div>
-      </div>
-      <div class="row">
-        <div class="field"><label class="f" for="f-time" data-de="Zeitrahmen" data-en="Timeline">Zeitrahmen</label>
-          <input type="text" id="f-time" name="timeline" data-de-ph="z. B. 4 Wochen / Q1" data-en-ph="e.g. 4 weeks / Q1" placeholder="z. B. 4 Wochen / Q1"></div>
-        <div class="field"><label class="f" for="f-budget" data-de="Budgetrahmen" data-en="Budget range">Budgetrahmen</label>
-          <input type="text" id="f-budget" name="budget" data-de-ph="z. B. 5.000–15.000 €" data-en-ph="e.g. €5k–15k" placeholder="z. B. 5.000–15.000 €"></div>
-      </div>
-      <div class="field"><label class="f" for="f-msg" data-de="Idee, Zielgruppe und Kernproblem *" data-en="Idea, audience and core problem *">Idee, Zielgruppe und Kernproblem *</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div class="field"><label class="f" for="f-msg" data-de="Idee, Zielgruppe und Kernproblem *" data-en="Idea, audience and core problem *">Idee, Zielgruppe und Kernproblem *</label><p class="small" id="f-msg-h" data-de="Hilfreich ist ein Satz wie: „Das Programm soll …, damit …“" data-en="A sentence like this helps: “The program should … so that …”">Hilfreich ist ein Satz wie: „Das Programm soll …, damit …“</p><textarea id="f-msg" name="message" required aria-describedby="f-msg-h"></textarea></div>
+      </fieldset>
+      <fieldset class="group"><legend><span aria-hidden="true">💶</span> <span data-de="Geld und Termin" data-en="Money and timing">Geld und Termin</span></legend>
+        <div class="row"><div class="field"><label class="f" for="f-budget" data-de="Ihre Preisvorstellung" data-en="Price you have in mind">Ihre Preisvorstellung</label><input type="text" id="f-budget" name="budget" data-de-ph="z. B. 5.000–15.000 €" data-en-ph="e.g. €5k–15k" placeholder="z. B. 5.000–15.000 €"></div><div class="field"><label class="f" for="f-time" data-de="Zeitrahmen" data-en="Timeline">Zeitrahmen</label><input type="text" id="f-time" name="timeline" data-de-ph="z. B. 4 Wochen / Q1" data-en-ph="e.g. 4 weeks / Q1" placeholder="z. B. 4 Wochen / Q1"></div></div>
+        <div class="row"><div class="field"><label class="f" for="f-max" data-de="Maximale Investition" data-en="Maximum investment">Maximale Investition</label><input type="text" id="f-max" name="maxinvest" data-de-ph="Ihre Obergrenze" data-en-ph="Your upper limit" placeholder="Ihre Obergrenze" inputmode="numeric"></div><div class="field"><label class="f" for="f-maxper" data-de="Die Obergrenze gilt" data-en="The limit applies">Die Obergrenze gilt</label><select id="f-maxper" name="maxper"><option value="pro Auftrag" data-de="pro Auftrag" data-en="per order">pro Auftrag</option><option value="pro Monat" data-de="pro Monat" data-en="per month">pro Monat</option><option value="pro Quartal" data-de="pro Quartal" data-en="per quarter">pro Quartal</option><option value="pro Jahr" data-de="pro Jahr" data-en="per year">pro Jahr</option></select></div></div>
+        <div class="row"><div class="field"><label class="f" for="f-deadline" data-de="Deadline" data-en="Deadline">Deadline</label><input type="date" id="f-deadline" name="deadline"></div><div class="field"><label class="f" for="f-deadlinetype" data-de="Wie fest ist die Deadline?" data-en="How fixed is the deadline?">Wie fest ist die Deadline?</label><select id="f-deadlinetype" name="deadlinetype"><option value="flexibel" data-de="Flexibel" data-en="Flexible">Flexibel</option><option value="fest" data-de="Fest, zum Beispiel wegen einer Messe" data-en="Fixed, for example because of a trade fair">Fest, zum Beispiel wegen einer Messe</option></select></div></div>
+      </fieldset>
+      <fieldset class="group"><legend><span aria-hidden="true">🗳️</span> <span data-de="Wer entscheidet bei Ihnen im Haus?" data-en="Who decides in your company?">Wer entscheidet bei Ihnen im Haus?</span></legend>
+        <div class="row"><div class="field"><label class="f" for="f-decider" data-de="Über diesen Auftrag entscheidet" data-en="This order is decided by">Über diesen Auftrag entscheidet</label><select id="f-decider" name="decider"><option value="ich allein" data-de="Ich allein" data-en="Me alone">Ich allein</option><option value="ich mit anderen" data-de="Ich zusammen mit anderen" data-en="Me together with others">Ich zusammen mit anderen</option><option value="eine andere Person" data-de="Eine andere Person" data-en="Another person">Eine andere Person</option><option value="noch offen" data-de="Noch offen" data-en="Not decided yet">Noch offen</option></select></div><div class="field"><label class="f" for="f-deciderrole" data-de="Funktion der Person, die entscheidet" data-en="Position of the person who decides">Funktion der Person, die entscheidet</label><input type="text" id="f-deciderrole" name="deciderrole" data-de-ph="z. B. Geschäftsführung, bitte keinen Namen" data-en-ph="e.g. management, please no name" placeholder="z. B. Geschäftsführung, bitte keinen Namen"></div></div>
+        <div class="field"><label class="f" for="f-approval" data-de="Wie läuft die Freigabe ab?" data-en="How does approval work?">Wie läuft die Freigabe ab?</label><input type="text" id="f-approval" name="approval" data-de-ph="z. B. Angebot bis 15., Entscheidung am Monatsende" data-en-ph="e.g. proposal by the 15th, decision at month end" placeholder="z. B. Angebot bis 15., Entscheidung am Monatsende"></div>
+      </fieldset>
+      <fieldset class="group"><legend><span aria-hidden="true">💬</span> <span data-de="Persönliche Nachricht an die Entwicklung" data-en="Personal message to the developer">Persönliche Nachricht an die Entwicklung</span></legend>
+        <div class="field"><label class="f" for="f-devprofile" data-de="Für wen ist die Nachricht?" data-en="Who is the message for?">Für wen ist die Nachricht?</label><select id="f-devprofile" name="devprofile"><option value="Team wählt aus" data-de="Das Team soll auswählen" data-en="Let the team choose">Das Team soll auswählen</option><option value="Web, App und Firmensoftware" data-de="Web, App und Firmensoftware" data-en="Web, app and business software">Web, App und Firmensoftware</option><option value="Architektur und Prototypen" data-de="Architektur und Prototypen" data-en="Architecture and prototypes">Architektur und Prototypen</option></select></div>
+        <div class="field"><label class="f" for="f-devmsg" data-de="Ihre Nachricht" data-en="Your message">Ihre Nachricht</label><p class="small" id="f-devmsg-h" data-de="Was ist Ihnen besonders wichtig? Was soll auf keinen Fall passieren? Fragen ohne Fachwörter sind willkommen." data-en="What matters most to you? What must not happen? Questions without jargon are welcome.">Was ist Ihnen besonders wichtig? Was soll auf keinen Fall passieren? Fragen ohne Fachwörter sind willkommen.</p><textarea id="f-devmsg" name="devmessage" aria-describedby="f-devmsg-h"></textarea></div>
+      </fieldset>
       <div class="field"><label class="checks" style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" id="f-consent" required> <span data-de="Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *" data-en="I agree that my details are used to process this enquiry (see privacy policy). *">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *</span></label></div>
       <button type="submit" class="btn btn-primary" data-de="Briefing senden →" data-en="Send brief →">Briefing senden →</button>
       <div class="status" id="form-status" role="alert"></div>
+      <div id="brief-copy" hidden>
+        <label class="f" for="brief-text" data-de="Ihr Briefing als Text" data-en="Your brief as text">Ihr Briefing als Text</label>
+        <textarea id="brief-text" readonly></textarea>
+        <p><button type="button" class="btn" id="copy-btn" data-de="Text kopieren" data-en="Copy text">Text kopieren</button> <span id="copy-note" role="status"></span></p>
+      </div>
     </form>
   </div>
 </section>
@@ -252,6 +263,7 @@
     <p><a href="impressum.html" data-de="Impressum" data-en="Legal notice">Impressum</a> · <a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy">Datenschutz</a> · <a href="glossar.html" data-de="Glossar" data-en="Glossary">Glossar</a> · <a href="mailto:andre.schwarz1@t-online.de">andre.schwarz1@t-online.de</a></p>
   </div>
 </footer>
+<script src="js/daten.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

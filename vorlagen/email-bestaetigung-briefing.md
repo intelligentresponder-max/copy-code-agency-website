@@ -20,11 +20,14 @@ Vier Texte für den Weg vom Briefing-Formular zum Angebot. Platzhalter in `{{dop
 | `{{module_copy}}` | Teil 1: Copy-Bausteine (Liste) | Hero-Messaging, E-Mail-Funnel |
 | `{{module_code}}` | Teil 1: Code-Bausteine (Liste) | Fullstack-Architektur, REST-API |
 | `{{zeitrahmen}}` | Teil 1: Zeitrahmen | bis Ende März 2027 |
-| `{{budgetrahmen}}` | Teil 1: Budget | 10.000–20.000 € |
+| `{{budgetrahmen}}` | Geld und Termin: Preisvorstellung | 10.000–20.000 € |
+| `{{max_investition}}` | Geld und Termin: Obergrenze mit Zeitraum | 2.000 € pro Monat |
+| `{{deadline}}` | Geld und Termin: Deadline, fest oder flexibel | 31.03.2027 (fest) |
+| `{{entscheidung}}` | Wer entscheidet: Funktion, kein Name | Geschäftsführung |
 | `{{tech_teil}}` | Teil 2 ausgefüllt? | ja / nein |
 | `{{kanal}}` | Teil 1: bevorzugter Kanal | Videocall |
 | `{{terminlink}}` | euer Kalender-Link | – |
-| `{{absender}}` | wer antwortet | André Schwarz |
+| `{{absender}}` | wer antwortet | Ihr Team der Copy & Code Agency |
 
 Leere Bausteinlisten: die Zeile im Text weglassen, nicht „keine“ schreiben.
 
