@@ -8,6 +8,8 @@
   var q = new URLSearchParams(location.search).get("lang");
   var lang = (q || read() || "de") === "en" ? "en" : "de";
 
+  write(lang); // Sprache aus dem Link für die nächsten Seiten merken
+
   var LABELS = {
     z: ["Für wen", "Who it is for"], a: ["App", "App"], s: ["Software und Technik", "Software and tech"],
     w: ["Workflow", "Workflow"], m: ["Erlösmodell", "Revenue model"], r: ["Hinweise und Risiken", "Notes and risks"],
