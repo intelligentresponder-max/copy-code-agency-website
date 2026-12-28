@@ -5,6 +5,11 @@ Jede Änderung an der Website steht hier, neueste zuerst. Vor dem Mergen `python
 ## 2026-12-28 (Fachleute)
 - Neue Seite `fachleute.html` (DE/EN) zur Vermittlung erfahrener Fachleute, Status „in Vorbereitung“: `noindex`, nicht verlinkt, nicht in der Sitemap, ohne Kontaktknöpfe. Start erst nach der Firmengründung (Vorgabe André).
 
+## 2026-12-28 (Interaktives Onboarding)
+- Neue Seite `onboarding.html` (DE/EN): fünf Schritte mit Fortschritt, Prüfung je Schritt, laufender Schätzung, vier Programmen zum Ausprobieren und Überblick vor dem Absenden. Das lange Formular auf der Startseite entfällt, die PDFs bleiben als Alternative.
+- Schritt 2: zu jedem Hauptziel ein Beispieltext (Doppelklick oder Knopf, mit Rückgängig) und fünf Zusatzaufgaben, die Bausteine und Schätzung erweitern. Inhalte in `GOALS` in `js/daten.js`.
+- Formular-Logik jetzt in `js/onboarding.js`, gemeinsame Schätzung in `js/daten.js`.
+
 ## 2026-12-28 (Onboarding-Formular)
 - Formular in Gruppen: Ihre Angaben, Projekt, Geld und Termin (Preisvorstellung, Obergrenze pro Auftrag oder Zeitraum, Deadline), Entscheidung im Haus, persönliche Nachricht an die Entwicklung.
 - Zwei Entwickler-Profile ohne Namen, Alltagsbeispiel zu jedem Baustein und jeder Technik, vier Code-Beispiele für Neulinge.
